@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="历史人物介绍：13 位魏晋南北朝至五代宋金人物的生平时间线、代表言论、疆域演变与参考资料。">
+<title>历史人物介绍 · 总站</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --paper:#fff; --ink:#2b2b2b; --sub:#7b756b;
+    --line:#e7e1d6; --blue:#33517b; --blue-soft:#e9f0f8; --blue-line:#b9cbe2;
+    --red:#bd4b3c; --gold:#b08a3e;
+    --shadow:0 3px 14px rgba(45,40,32,.07);
+    --shadow-lg:0 10px 30px rgba(45,40,32,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;padding:0 0 calc(64px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,"Microsoft YaHei",serif;
+    -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;line-height:1.75;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  a{color:var(--blue);text-decoration:none}
+
+  /* ── 顶栏 ── */
+  .top{padding:36px 0 10px;display:flex;gap:16px;align-items:flex-start}
+  .seal{
+    width:54px;height:54px;flex:none;border:2px solid var(--red);border-radius:12px;
+    color:var(--red);display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:700;letter-spacing:1px;transform:rotate(-4deg);
+  }
+  h1{margin:0;font-size:27px;letter-spacing:2px}
+  .sub{margin:7px 0 0;font-size:13px;color:var(--sub)}
+  .sub b{color:var(--blue)}
+
+  /* ── 搜索 + 筛选 ── */
+  .toolbar{margin:20px 0 18px;display:flex;flex-direction:column;gap:11px}
+  .search{
+    width:100%;border:1px solid var(--line);background:var(--paper);border-radius:12px;
+    padding:12px 15px;font-size:14px;font-family:inherit;color:var(--ink);
+    box-shadow:var(--shadow);outline:none;
+  }
+  .search:focus{border-color:var(--blue-line);box-shadow:0 0 0 3px var(--blue-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--line);background:var(--paper);color:var(--sub);
+    border-radius:999px;padding:7px 15px;font-size:13px;font-family:inherit;
+    cursor:pointer;transition:.16s;letter-spacing:.5px;
+  }
+  .chip:hover{border-color:var(--blue-line);color:var(--blue)}
+  .chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  /* ── 卡片网格 ── */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:15px;
+    padding:18px 19px;box-shadow:var(--shadow);cursor:pointer;
+    transition:transform .16s,box-shadow .16s,border-color .16s;
+    display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--blue-line)}
+  .card .era{font-size:11.5px;color:var(--blue);letter-spacing:1.2px}
+  .card .nm{font-size:20px;letter-spacing:2px;display:flex;align-items:baseline;gap:9px}
+  .card .nm small{font-size:12px;color:var(--sub);letter-spacing:0}
+  .card .tag{font-size:13.2px;color:var(--sub);line-height:1.7}
+  .card .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+  .card .meta span{
+    font-size:11.5px;color:var(--blue);background:var(--blue-soft);
+    border-radius:6px;padding:2.5px 8px;
+  }
+  .card .go{position:absolute;right:16px;bottom:14px;font-size:12px;color:#c9c2b6}
+
+  /* ── 卷首镇场诗 ── */
+  .prologue{
+    position:relative;margin:22px auto 18px;max-width:640px;padding:24px 22px 20px;
+    background:radial-gradient(130% 100% at 50% 0%, #fffdf8 0%, #f6f2e8 100%);
+    border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    text-align:center;overflow:hidden;
+  }
+  .prologue::before,.prologue::after{
+    content:"";position:absolute;left:24px;right:24px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.4;
+  }
+  .prologue::before{top:11px}
+  .prologue::after{bottom:11px}
+  .prologue .pl-seal{
+    display:inline-block;border:1.5px solid var(--red);color:var(--red);
+    border-radius:6px;padding:2px 8px;font-size:11px;letter-spacing:2px;
+    transform:rotate(-3deg);margin-bottom:11px;
+  }
+  .prologue h2{margin:0 0 5px;font-size:18px;letter-spacing:3.5px;font-weight:600;color:var(--ink)}
+  .prologue .pl-author{margin:0 0 15px;font-size:12px;color:var(--sub);letter-spacing:2px}
+  .prologue .pl-body{
+    display:inline-block;text-align:left;
+    margin:0;font-size:16px;line-height:1.78;letter-spacing:2.5px;color:#3a352d;
+  }
+  .prologue .pl-body span{display:block}
+  .prologue .pl-body span.pl-gap{height:.62em}
+  .prologue .pl-note{
+    margin:15px auto 0;max-width:36em;font-size:12.5px;line-height:1.9;
+    color:var(--sub);letter-spacing:.5px;text-align:left;
+  }
+  .prologue .pl-sign{margin:10px 0 0;font-size:11.5px;color:var(--gold);letter-spacing:2px}
+  .prologue .pl-audio{
+    margin:13px auto 0;max-width:320px;padding-top:12px;
+    border-top:1px dashed var(--line);
+  }
+  .prologue .pl-audio audio{display:block;width:100%;height:38px}
+  .prologue .pl-audio .at-note{
+    margin:7px 0 0;font-size:11px;color:var(--sub);
+    letter-spacing:.5px;line-height:1.6;
+  }
+  .prologue.collapsed .pl-audio{display:none}
+  .prologue .pl-toggle{
+    position:absolute;top:13px;right:13px;z-index:2;border:none;background:none;
+    color:#bab2a2;font-size:11.5px;font-family:inherit;letter-spacing:1px;
+    cursor:pointer;padding:8px;border-radius:8px;
+  }
+  .prologue .pl-toggle:hover{color:var(--blue);background:var(--blue-soft)}
+  .prologue.collapsed{padding:16px 22px}
+  .prologue.collapsed .pl-body,
+  .prologue.collapsed .pl-note,
+  .prologue.collapsed .pl-sign,
+  .prologue.collapsed h2{display:none}
+  .prologue.collapsed .pl-seal{margin-bottom:0}
+  @media (max-width:520px){
+    .prologue{padding:22px 14px 18px;margin:18px 0 16px}
+    .prologue .pl-body{font-size:15.5px;letter-spacing:2px;line-height:1.72}
+    .prologue .pl-body span.pl-gap{height:.5em}
+    .prologue h2{font-size:16.5px;letter-spacing:2.5px}
+    .prologue .pl-author{font-size:11.5px;margin-bottom:13px}
+    .prologue h2{font-size:17.5px;letter-spacing:4px}
+    .prologue .pl-note{font-size:11.5px;line-height:1.8}
+  }
+  @media print{ .prologue .pl-toggle,.prologue .pl-audio{display:none} }
+
+  /* ── 详情页 ── */
+  .detail{display:none}
+  .detail.show{display:block}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;
+    font-size:13.5px;color:var(--sub);cursor:pointer;border:none;background:none;font-family:inherit;
+    min-height:44px;padding:12px 0;
+  }
+  .back:hover{color:var(--blue)}
+  /* [R2] 移动端返回条吸顶，长页面随时可退 */
+  @media (max-width:820px){
+    .back{
+      position:sticky;top:0;z-index:30;width:100%;
+      background:linear-gradient(var(--bg) 74%,rgba(247,245,240,.92) 88%,rgba(247,245,240,0));
+      margin-bottom:2px;padding:14px 0 16px;
+    }
+    .back:active{color:var(--blue)}
+  }
+
+  header.fig{padding:6px 0 18px;display:flex;gap:16px;align-items:flex-start}
+  .fig .seal{width:52px;height:52px;font-size:14px}
+  h2.nm{margin:0;font-size:26px;letter-spacing:1.5px}
+  .lifespan{margin:6px 0 0;font-size:13px;color:var(--sub)}
+  .lifespan b{color:var(--blue);font-weight:600}
+  .tagline{margin:8px 0 0;font-size:13.5px;color:var(--sub)}
+
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 20px}
+  .fact{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px;box-shadow:var(--shadow)}
+  .fact .k{font-size:11.5px;color:var(--sub);letter-spacing:1px}
+  .fact .v{font-size:14.5px;margin-top:3px}
+
+  section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
+  section > h3{
+    margin:0 0 10px;font-size:16px;letter-spacing:1.5px;color:var(--blue);
+    display:flex;align-items:baseline;gap:9px;
+  }
+  section > h3 small{font-size:11.5px;color:var(--sub);letter-spacing:0;font-weight:400}
+  section > h3::before{content:"";width:4px;height:15px;background:var(--blue);border-radius:2px;transform:translateY(1px)}
+  .hint{font-size:12px;color:var(--sub);margin:0 0 14px}
+  .lede{font-size:15px;line-height:1.95;margin:0}
+  .lede em{font-style:normal;background:linear-gradient(transparent 62%,var(--blue-soft) 62%);padding:0 2px}
+
+  .timeline{list-style:none;margin:0;padding:0 0 0 18px;position:relative}
+  .timeline::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1.5px;background:var(--blue-line)}
+  .timeline li{position:relative;padding:0 0 15px 12px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-18px;top:8px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+  .timeline .year{font-size:12.5px;color:var(--blue);font-weight:600;display:block}
+  .timeline .what{font-size:14px;margin-top:2px}
+  .timeline .note{font-size:12.5px;color:var(--sub);margin-top:2px}
+
+  blockquote{margin:0;padding:14px 16px 14px 20px;border-left:3px solid var(--gold);background:#fdfbf6;border-radius:0 10px 10px 0;font-size:15px;line-height:1.85}
+  blockquote footer{margin-top:8px;font-size:12.5px;color:var(--sub)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.cols{grid-template-columns:1fr}}
+  .box{background:#fbf9f4;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .box h4{margin:0 0 8px;font-size:13.5px;color:var(--blue);letter-spacing:1px}
+  .box ul{margin:0;padding-left:18px}
+  .box li{font-size:13.8px;margin:5px 0}
+
+  ol.sources{margin:0;padding-left:20px}
+  ol.sources li{font-size:13.5px;margin:6px 0}
+  ol.sources li span{color:var(--sub)}
+
+  /* 图像资料：人像优先，完整不裁切 */
+  #detailBody .grid figure .frame,
+  #detailBody figure > div{background:#fbf9f4}
+  #detailBody figure img{object-fit:contain !important;background:#fbf9f4}
+
+  /* ── 时间线 + 地图：地图通栏在上 ── */
+  .map-full{margin:0 0 18px}
+  .map-full img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+  .map-full figcaption{font-size:12px;color:var(--sub);margin-top:9px;line-height:1.7}
+
+  /* ── 时间线 + 侧栏地图 ── */
+  .timeline-split{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,43%);
+    gap:20px;align-items:stretch;
+  }
+  @media (max-width:820px){
+    .timeline-split{grid-template-columns:1fr}
+    .tl-side{height:280px}
+  }
+  .tl-col{min-width:0}
+  .tl-side{
+    position:relative;border-radius:12px;overflow:hidden;
+    border:1px solid var(--line);background-color:#f2efe6;
+    background-size:cover;background-position:50% center;background-repeat:no-repeat;
+    min-height:320px;
+  }
+  .tl-side figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;
+    font-size:11.5px;color:#f4f1ea;line-height:1.6;
+    background:linear-gradient(transparent,rgba(28,32,38,.72));
+  }
+  .tl-side figcaption span{opacity:.72}
+
+  /* ── 名字旁的头像 ── */
+  .fig-avatar{
+    width:76px;height:96px;flex:none;border-radius:10px;overflow:hidden;
+    border:1px solid var(--line);background:#fbf9f4;box-shadow:var(--shadow);
+  }
+  .fig-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  @media (max-width:520px){
+    .fig-avatar{width:60px;height:76px}
+  }
+
+  /* ── 诗作 ── */
+  .poem{background:#fdfbf6;border:1px solid var(--line);border-radius:12px;padding:20px 22px;text-align:center}
+  .poem .ptitle{font-size:15px;letter-spacing:2px;color:var(--blue);margin:0 0 4px}
+  .poem .pauthor{font-size:12px;color:var(--sub);letter-spacing:1px;margin:0 0 14px}
+  .poem .pline{font-size:15.5px;line-height:2.1;letter-spacing:1px;margin:0}
+  .poem .pnote{font-size:11.5px;color:var(--sub);margin:14px 0 0;letter-spacing:.5px}
+
+  .poem-audio{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .poem-audio audio{display:block;width:100%;height:38px}
+
+  .video-card{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .video-card a{display:flex;flex-direction:column;gap:4px;text-decoration:none;
+    padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbf9f4}
+  .video-card a:hover{border-color:var(--blue-line);background:var(--blue-soft)}
+  .vc-tag{font-size:11px;color:var(--blue);letter-spacing:1px}
+  .vc-title{font-size:13.5px;color:var(--ink);line-height:1.6}
+  .vc-note{font-size:11.5px;color:var(--sub)}
+
+  /* ── 页首音频 ── */
+  .audio-top{
+    display:flex;flex-direction:column;gap:6px;
+    background:#fbf9f4;border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;margin:4px 0 18px;
+  }
+  .at-head{font-size:11.5px;color:var(--blue);letter-spacing:1.5px}
+  .audio-top audio{width:100%;height:36px}
+  .at-note{font-size:11.5px;color:var(--sub);line-height:1.6}
+  /* ── 疆域演变（限定年份） ── */
+  .series-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .series-figure{margin:0;position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f2efe6}
+  .series-figure img{display:block;width:100%;height:auto}
+  .series-figure figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;
+    font-size:12px;color:#f4f1ea;background:linear-gradient(transparent,rgba(28,32,38,.72));
+  }
+  .series-credit{margin:9px 0 0;font-size:11.5px;color:var(--sub)}
+  .series-credit a{margin-left:6px}
+
+  /* ── 延伸：互动地图 ── */
+  .atlas{border:1px solid var(--line);border-radius:12px;background:#fbf9f4;padding:14px 16px}
+  .atlas h4{margin:0 0 6px;font-size:14px;color:var(--blue);letter-spacing:1px}
+  .atlas p{margin:0 0 10px;font-size:12.5px;color:var(--sub);line-height:1.7}
+  .atlas .row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  .atlas a.btn,.atlas button.btn{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--blue-line);
+    background:#fff;color:var(--blue);border-radius:9px;padding:8px 14px;font-size:13px;
+    font-family:inherit;cursor:pointer;text-decoration:none;
+  }
+  .atlas a.btn:hover,.atlas button.btn:hover{background:var(--blue-soft)}
+  .atlas iframe{
+    width:100%;height:520px;border:1px solid var(--line);border-radius:10px;
+    margin-top:12px;background:#fff;
+  }
+  .atlas iframe[hidden]{display:none}
+
+  /* ── 势力范围示意图 ── */
+  .mapwrap{position:relative;border:1px solid var(--line);border-radius:12px;background:#fbfaf6;overflow:hidden}
+  .mapwrap svg{display:block;width:100%;height:auto}
+  .maplegend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--sub)}
+  .maplegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;transform:translateY(1px)}
+  .mapnote{font-size:12px;color:var(--sub);margin-top:9px;line-height:1.7}
+
+  .empty{text-align:center;color:#b7b0a4;font-size:13.5px;padding:44px 0}
+  footer.page{margin-top:26px;text-align:center;font-size:11.5px;color:#b7b0a4;letter-spacing:1px}
+
+  @media print{
+    body{background:#fff;padding:0}
+    .toolbar,.back,.card .go{display:none}
+    .card,section,.fact{box-shadow:none;break-inside:avoid}
+  }
+
+  /* [MOBILE-FIX] */
+  html,body{max-width:100%;overflow-x:clip}
+  @media (max-width:820px){
+    .wrap{padding:0 14px}
+    .timeline-split{grid-template-columns:1fr !important}
+    .tl-side{min-height:240px}
+    .facts{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr}
+    #detailBody .grid,
+    .grid{grid-template-columns:1fr !important}
+    .card{min-width:0}
+    h1,h2.nm{font-size:22px}
+    .lifespan,.tagline{font-size:12.5px;line-height:1.8}
+  }
+</style>
+</head>
+<body>
+<noscript><div style="padding:28px 18px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.9;color:#2b2b2b">
+本页内容由 JavaScript 渲染。请在浏览器中启用 JavaScript，或改用《历史人物介绍-合订本.pdf》。</div></noscript>
+<div class="wrap">
+
+  <!-- ════════ 总览 ════════ -->
+  <div id="home">
+    <div class="top">
+      <div class="seal">人物</div>
+      <div style="flex:1">
+        <h1>历史人物介绍</h1>
+        <p class="sub">共 <b id="count">0</b> 位 · 点卡片查看生平、时间线与评价</p>
+      </div>
+    </div>
+
+    <div id="prologue"></div>
+
+    <div class="toolbar">
+      <input class="search" id="q" type="search" placeholder="搜索：姓名 / 时代 / 关键词，例如 刘裕、北伐、南朝">
+      <div class="chips" id="chips"></div>
+      <div class="chips" id="sortchips">
+        <button class="chip active" data-sort="time">按时间</button>
+        <button class="chip" data-sort="added">按加入</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- ════════ 详情 ════════ -->
+  <div class="detail" id="detail">
+    <button class="back" id="back">← 返回总览</button>
+    <div id="detailBody"></div>
+  </div>
+
+  <footer class="page">历史人物介绍 · 静态站点</footer>
+</div>
+
+<script>
+const __R0 = "images/r0.jpg";
+const __R1 = "images/r1.jpg";
+const __R2 = "images/r2.jpg";
+const __R3 = "images/r3.jpg";
+const __R4 = "images/r4.jpg";
+const __R5 = "images/r5.jpg";
+const __R6 = "images/r6.jpg";
+const __R7 = "images/r7.jpg";
+const __R8 = "images/r8.jpg";
+const __R9 = "images/r9.jpg";
+const __R10 = "images/r10.jpg";
+const __R11 = "images/r11.jpg";
+const __R12 = "images/r12.jpg";
+const __R13 = "images/r13.jpg";
+const __R14 = "images/r14.jpg";
+const __R15 = "images/r15.jpg";
+const __R16 = "images/r16.jpg";
+const __R17 = "images/r17.jpg";
+const __R18 = "images/r18.jpg";
+const __R19 = "images/r19.jpg";
+
+/* ══════════════════════════════════════════════════════════════════════
+   数据：往 FIGURES 里继续加对象即可，卡片与详情自动生成。
+   字段留空会在页面上显示占位，不会报错。
+   ══════════════════════════════════════════════════════════════════════ */
+const FIGURES = [
+  {
+    id: "huan-wen",
+    name: "桓温",
+    seal: "桓宣",
+    born: "312",
+    died: "373",
+    era: "东晋",
+    nationality: "谯国龙亢（今安徽怀远）人",
+    field: "军事家 · 权臣",
+    tagline: "灭成汉、复洛阳、兵临灞上；枋头一败，九锡终不可得。",
+    tags: ["东晋", "北伐", "枋头之败"],
+
+    avatar: "images/avatar-huan-wen.jpg",
+
+    audio: {
+      src: "audio/huan-wen.mp3",
+      title: "桓温的第三次北伐",
+      note: "B 站 BV1cT3w6iEPf · 音频已内嵌",
+    },
+
+    poem: {
+      note: "桓温无诗作传世。其名言「木犹如此，人何以堪」出自《世说新语》所记北征见柳之事，非其诗作。",
+    },
+
+    facts: [
+      { k: "字", v: "元子" },
+      { k: "官职", v: "荆州刺史、大司马、南郡公" },
+      { k: "主要功业", v: "灭成汉、三次北伐、废海西公立简文帝" },
+      { k: "未竟之事", v: "求九锡不得，事败身死" },
+    ],
+
+    lede: "桓温，谯国龙亢人，名将桓彝之子。345 年继庾翼镇荆州，<em>347 年西征灭成汉</em>，取蜀地，威名大振。此后三次北伐：354 年兵至灞上，关中震动，惜粮尽而退；356 年收复洛阳，修晋陵；<em>369 年枋头之战大败于慕容垂</em>，丧师三万，声望顿挫。371 年废海西公、立简文帝，独揽朝政；晚年求九锡，为王彪之、谢安所阻，373 年病卒于姑孰，年六十二。",
+
+    timeline: [
+      { year: "312", what: "生于谯国龙亢", note: "父桓彝，东晋名将，后死于苏峻之乱" },
+      { year: "345", what: "继庾翼为荆州刺史", note: "据上游重镇，自此有专征之权" },
+      { year: "347", what: "西征灭成汉，取蜀", note: "李势出降，桓温声名大盛" },
+      { year: "354", what: "第一次北伐，兵至灞上", note: "关中震动，粮尽而退" },
+      { year: "356", what: "第二次北伐，收复洛阳", note: "修晋诸陵，上表请还都，朝议不从" },
+      { year: "363", what: "再取洛阳，旋以孤远弃守", note: "河南终不能久据" },
+      { year: "369", what: "枋头之战，大败于慕容垂", note: "丧师三万，威名一落" },
+      { year: "371", what: "废海西公，立简文帝", note: "独揽朝政，人主不能制" },
+      { year: "372", what: "简文帝崩，求九锡", note: "王彪之、谢安故缓其事" },
+      { year: "373", what: "病卒于姑孰，年六十二", note: "九锡未成，幼子桓玄后篡晋" },
+    ],
+
+    quote: {
+      text: "既不能流芳后世，不足复遗臭万载邪！",
+      source: "——《晋书·桓温传》（另见《世说新语·尤悔》）",
+    },
+
+    impact: [
+      "灭成汉取蜀，使东晋疆域西扩，荆州地位空前提升",
+      "356 年收复洛阳，为东晋立国以来少有的中原收复",
+      "三次北伐消耗国力而所得不守，暴露东晋「北伐—内斗」的循环",
+      "废立君主、求九锡，开东晋门阀权臣觊觎帝位之先例",
+      "其子桓玄 403 年篡晋建楚，正是这条路的终点",
+    ],
+
+    legacy: [
+      "《晋书》称其「雄武专朝」，「挺雄豪之姿」，亦讥其「志在篡夺」",
+      "「木犹如此，人何以堪」出自其北征见柳，成为感慨时光的名句",
+      "与刘裕并观：同为东晋权臣、同以北伐立功、同以代晋收场，只是桓温未及",
+      "史家多以枋头之败为江东「恢复无望」的分水岭",
+    ],
+
+    sideMap: {
+      src: __R8,
+      caption: "公元 354 年 · 桓温北伐至灞上，关中震动",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "桓温时期 · 三次北伐",
+      subtitle: "只保留 347–373 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "347", src: "images/map-huan-wen-347.jpg", note: "西征灭成汉，取蜀地，桓温始强" },
+        { year: "354", src: __R8, note: "北伐至灞上，关中震动，粮尽而退" },
+        { year: "369", src: "images/map-huan-wen-369.jpg", note: "枋头之战大败于慕容垂" },
+        { year: "373", src: "images/map-huan-wen-373.jpg", note: "桓温病卒，九锡未成" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《晋书·桓温传》", note: "房玄龄 等撰" },
+      { text: "《世说新语·言语》《尤悔》", note: "刘义庆 撰，记其言语风神" },
+      { text: "《资治通鉴》卷九十五–一〇三", note: "记成汉之灭至桓温之死" },
+      { text: "《晋书·慕容垂载记》", note: "枋头之战另一方视角" },
+    ],
+  },
+
+  {
+    id: "fu-jian",
+    name: "苻坚",
+    seal: "秦宣",
+    born: "338",
+    died: "385",
+    era: "东晋十六国 · 前秦",
+    nationality: "略阳临渭（今甘肃秦安）人，氐族苻氏",
+    field: "政治家 · 前秦天王",
+    tagline: "用王猛而统一北方，淝水一败而帝国崩解；宽仁到近乎纵虎。",
+    tags: ["前秦", "淝水之战", "统一北方"],
+
+    avatar: "images/avatar-fu-jian.jpg",
+
+    audio: {
+      src: "audio/fu-jian.mp3",
+      title: "此时的苻坚只需将偏安一隅的东晋击溃……",
+      note: "B 站 BV1DRnM6FEuc · 音频已内嵌",
+    },
+
+    poem: {
+      note: "苻坚无诗作传世：十六国君主多不习文，其存世文字为诏令与载记中的言语，见《晋书·苻坚载记》。",
+    },
+
+    facts: [
+      { k: "字", v: "永固（一名文玉）" },
+      { k: "在位", v: "357–385（永兴 / 甘露 / 建元）" },
+      { k: "身份", v: "前秦第三位君主，称「大秦天王」" },
+      { k: "主要功业", v: "用王猛变法、灭前燕前凉代国、统一北方、淝水之败" },
+    ],
+
+    lede: "苻坚，氐族苻氏，357 年诛暴君苻生自立。<em>他与王猛的合作是十六国少见的君臣相得</em>：抑豪强、课农桑、兴学校、迁氐人散居四方，前秦国力骤强。370 年灭前燕，373 年取东晋梁益二州，376 年灭前凉与代国，<em>北方重归一统</em>。383 年他不顾众议大举南征，淝水一战溃于八万北府兵，「风声鹤唳，草木皆兵」。此后慕容垂、姚苌相继反叛，385 年苻坚被姚苌缢杀于新平佛寺，年四十八。",
+
+    timeline: [
+      { year: "338", what: "生于略阳临渭，氐族苻氏", note: "祖苻洪、父苻雄，皆前秦开国功臣" },
+      { year: "357", what: "诛苻生自立，称大秦天王", note: "改元永兴，时年二十" },
+      { year: "358", what: "任王猛治始平，抑豪强", note: "「杀一儆百」，贵戚敛手" },
+      { year: "370", what: "灭前燕，取关东", note: "慕容暐被俘，前秦得中原" },
+      { year: "373", what: "取东晋梁、益二州", note: "蜀地入前秦，南北对峙西线改写" },
+      { year: "376", what: "灭前凉、代国，统一北方", note: "自永嘉之乱以来北方首次一统" },
+      { year: "383", what: "淝水之战，大败于东晋", note: "谢安、谢玄以八万破其号称百万" },
+      { year: "384", what: "慕容垂复燕、姚苌起兵", note: "帝国半年之内分崩" },
+      { year: "385", what: "被姚苌缢杀于新平佛寺", note: "年四十八，前秦名存实亡" },
+      { year: "394", what: "前秦亡于后秦", note: "苻登败死，苻氏政权终结" },
+    ],
+
+    quote: {
+      text: "以吾之众旅，投鞭于江，足断其流。",
+      source: "——《晋书·苻坚载记》（「投鞭断流」出处）",
+    },
+
+    impact: [
+      "与王猛的改革使前秦由部落政权转为官僚国家，为北方统一提供制度基础",
+      "灭前燕、前凉、代国，结束十六国前期混乱，北方短暂一统",
+      "迁氐族散居各方、重用各族降臣，本意融合，却削弱了本族根基",
+      "淝水之败使统一成果瞬间瓦解，北方重陷分裂，直到北魏再统",
+      "其宽仁（不杀慕容垂、姚苌等）成为后世讨论「仁而失国」的经典案例",
+    ],
+
+    legacy: [
+      "《晋书》称其「雅量瑰杰」，「有经济大志」，亦惜其「狃于一胜」",
+      "王猛临终谏「愿不以晋为图」，被视为其未听之忠言",
+      "「风声鹤唳，草木皆兵」「投鞭断流」皆出自其败亡之役",
+      "与拓跋焘并观，同为北方统一者，一以严酷传世，一以宽仁致败",
+    ],
+
+    sideMap: {
+      src: __R10,
+      caption: "公元 383 年 · 淝水之战，前秦大败于东晋",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "苻坚时期 · 前秦盛衰",
+      subtitle: "只保留 370–385 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "370", src: "images/map-fu-jian-370.jpg", note: "灭前燕，取关东，前秦坐大" },
+        { year: "376", src: "images/map-fu-jian-376.jpg", note: "灭前凉、代国，统一北方" },
+        { year: "383", src: __R10, note: "淝水之战，八万北府兵破其大军" },
+        { year: "385", src: "images/map-fu-jian-385.jpg", note: "苻坚被杀，前秦分崩" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《晋书·苻坚载记》", note: "房玄龄 等撰，记前秦兴亡最详" },
+      { text: "《资治通鉴》卷九十九–一〇六", note: "记永和至太元年间南北事" },
+      { text: "《十六国春秋》", note: "崔鸿 撰（辑本）" },
+      { text: "《晋书·谢安传》《谢玄传》", note: "东晋视角下的淝水之战" },
+    ],
+  },
+
+  {
+    id: "tuoba-tao",
+    name: "拓跋焘",
+    seal: "太武",
+    born: "408",
+    died: "452",
+    era: "北朝 · 北魏",
+    nationality: "代郡平城（今山西大同）人，鲜卑拓跋部",
+    field: "军事家 · 北魏太武帝",
+    tagline: "十四年扫平北方，结束五胡十六国；却在四十五岁被自己的宦官杀死。",
+    tags: ["北魏", "太武灭佛", "统一北方"],
+
+    avatar: "images/avatar-tuoba-tao.jpg",
+
+    poem: {
+      note: "拓跋焘无诗作传世：鲜卑君主中能文者，自孝文帝始。其存世文字为诏令，见《魏书》。",
+    },
+
+    facts: [
+      { k: "字", v: "佛狸" },
+      { k: "在位", v: "423–452（始光 / 神䴥 / 延和 / 太延 / 太平真君 / 正平）" },
+      { k: "身份", v: "北魏第三位皇帝，拓跋嗣长子" },
+      { k: "主要功业", v: "灭胡夏、北燕、北凉，统一北方；三路伐柔然；南征至瓜步" },
+    ],
+
+    lede: "拓跋焘，字佛狸，十五岁即位。亲政后连年用兵：427 年攻胡夏统万城，431 年灭夏；436 年灭北燕；<em>439 年灭北凉，北方重归一统</em>，五胡十六国的分裂至此终结。又屡伐柔然、通西域，国势极盛。446 年因盖吴起义，下诏<em>诛沙门、毁经像</em>，是为「太武灭佛」。450 年亲率大军南征刘宋，兵临长江瓜步，宋文帝元嘉北伐彻底失败。452 年为宦官宗爱所杀，年四十五。",
+
+    timeline: [
+      { year: "408", what: "生于平城，拓跋嗣长子", note: "鲜卑拓跋部，母杜氏" },
+      { year: "423", what: "即位，年十五", note: "改元始光，柔然乘丧来攻" },
+      { year: "427", what: "攻胡夏，克统万城", note: "赫连昌败走，关中震动" },
+      { year: "431", what: "灭胡夏，取关中", note: "赫连定西走，后被吐谷浑所擒" },
+      { year: "436", what: "灭北燕，取辽西", note: "冯弘奔高句丽" },
+      { year: "439", what: "灭北凉，统一北方", note: "十六国终结，南北朝对峙成形" },
+      { year: "446", what: "太平真君七年：下诏灭佛", note: "诛沙门、毁经像，史称「太武灭佛」" },
+      { year: "450", what: "亲征刘宋，兵临瓜步", note: "宋文帝元嘉北伐失败，江北残破" },
+      { year: "452", what: "为宦官宗爱所杀，年四十五", note: "北魏宫廷第一次弑君之变" },
+      { year: "452", what: "拓跋濬即位（文成帝）", note: "旋即诛宗爱，佛教复起" },
+    ],
+
+    quote: {
+      text: "自今以后，敢有事胡神及造形像泥人、铜人者，门诛。",
+      source: "——《魏书·释老志》载太平真君七年灭佛诏",
+    },
+
+    impact: [
+      "灭夏、燕、凉三国，结束十六国分裂，奠定北魏统一北方的基础",
+      "屡伐柔然、通西域，北疆压力大减，为孝文帝改革留出空间",
+      "太武灭佛（446）是中国佛教史上「三武一宗」之始，手段酷烈",
+      "南征至瓜步，使刘宋元气大伤，南北力量对比彻底转向北强南弱",
+      "晚年刑戮过滥、猜忌宗室，终致宦官弑君，北魏宫廷自此多故",
+    ],
+
+    legacy: [
+      "《魏书》称其「雄才大略」，「廓定四表，混一戎华」",
+      "佛教史家视其为法难之首，与北周武帝、唐武宗、后周世宗并称「三武一宗」",
+      "辛弃疾「佛狸祠下，一片神鸦社鼓」，使其名与瓜步之役长留后世",
+      "史家亦讥其晚年「诛戮大臣，人不自保」，武功之外政道不足",
+    ],
+
+    sideMap: {
+      src: __R3,
+      caption: "公元 439 年 · 灭北凉，统一北方，十六国终结",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "拓跋焘时期 · 北方统一进程",
+      subtitle: "只保留 431–452 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "431", src: "images/map-tuoba-tao-431.jpg", note: "灭胡夏，取关中，北魏西线底定" },
+        { year: "439", src: __R3, note: "灭北凉，统一北方，十六国终结" },
+        { year: "450", src: "images/map-tuoba-tao-450.jpg", note: "南征刘宋，兵临瓜步，江北残破" },
+        { year: "452", src: "images/map-tuoba-tao-452.jpg", note: "太武帝被杀，文成帝即位，佛教复起" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《魏书·世祖纪》", note: "魏收 撰" },
+      { text: "《魏书·释老志》", note: "记太武灭佛始末与诏令" },
+      { text: "《资治通鉴》卷一二〇–一二六", note: "记北魏统一北方至瓜步之役" },
+      { text: "《宋书·文帝纪》《索虏传》", note: "南朝视角下的元嘉北伐与瓜步" },
+    ],
+  },
+
+  {
+    id: "zhuge-liang",
+    name: "诸葛亮",
+    seal: "武侯",
+    born: "181",
+    died: "234",
+    era: "东汉末 · 三国蜀汉",
+    nationality: "琅琊阳都（今山东沂南）人，躬耕于南阳隆中",
+    field: "政治家 · 军事家 · 蜀汉丞相",
+    tagline: "隆中一对定三分，出师两表酬三顾；六出祁山，星落五丈原。",
+    tags: ["蜀汉", "隆中对", "出师表"],
+
+    avatar: "images/avatar-zhuge-liang.jpg",
+
+    poem: {
+      note: "诸葛亮无确证诗作传世（《梁父吟》旧题相属，然《三国志》仅言其「好为梁父吟」，未言自作）。其存世文字为表、疏、书、教，故此处录其名言。",
+    },
+
+    facts: [
+      { k: "字 · 号", v: "孔明 · 卧龙" },
+      { k: "官职", v: "蜀汉丞相、录尚书事、益州牧" },
+      { k: "身后", v: "谥忠武侯，葬定军山；后世立武侯祠" },
+      { k: "主要事迹", v: "隆中对、赤壁联吴、定蜀治戎、南征北伐" },
+    ],
+
+    lede: "诸葛亮，琅琊阳都人，少孤，随叔父避乱荆州，躬耕隆中。207 年刘备三顾，<em>隆中一对先定三分</em>；208 年出使江东，促成孙刘联盟，赤壁破曹。此后佐刘备取荆益、定成都，221 年任丞相。223 年白帝托孤，<em>「君可自取」之语</em>使其权责并重；遂整饬内政、和抚南中，227 年上《出师表》北驻汉中，六年间屡出祁山，与魏相持。234 年病逝五丈原，年五十四。",
+
+    timeline: [
+      { year: "181", what: "生于琅琊阳都", note: "父诸葛珪早卒，随叔父诸葛玄南迁" },
+      { year: "197", what: "隐居隆中，躬耕读书", note: "自比管仲、乐毅，时人号「卧龙」" },
+      { year: "207", what: "刘备三顾茅庐，隆中对策", note: "先取荆益、再图中原的两步方略" },
+      { year: "208", what: "出使江东，促成孙刘联盟；赤壁破曹", note: "战后刘备得荆南四郡" },
+      { year: "214", what: "佐刘备取益州，镇守成都", note: "任军师将军，署左将军府事" },
+      { year: "221", what: "刘备称帝，拜诸葛亮为丞相", note: "蜀汉立国，制度多出其手" },
+      { year: "223", what: "白帝城托孤", note: "「若嗣子可辅，辅之；如其不才，君可自取」" },
+      { year: "225", what: "南征平南中", note: "「攻心为上」，传七擒孟获" },
+      { year: "227", what: "上《出师表》，北驻汉中", note: "屯沔阳，为北伐做准备" },
+      { year: "228", what: "首次北伐，街亭失守", note: "马谡违节度，亮自贬三等" },
+      { year: "234", what: "病逝五丈原，年五十四", note: "「死诸葛走生仲达」，葬定军山" },
+    ],
+
+    quote: {
+      text: "鞠躬尽力，死而后已。",
+      source: "——《后出师表》（旧题诸葛亮，真伪学界有争议；《三国志》本传确载「鞠躬尽瘁」之意）",
+    },
+
+    impact: [
+      "隆中对策确立「跨有荆益、外结孙权」的战略框架，直接塑造三国格局",
+      "治蜀以法度严明著称，蜀汉「路不拾遗、强不侵弱」为后世称道",
+      "南征采「攻心为上」，以怀柔安定后方，为北伐解除侧翼之忧",
+      "五次北伐以攻为守，使弱蜀长期保持战略主动",
+      "身后成为「忠」与「智」合一的政治符号，武侯祠香火千年不绝",
+    ],
+
+    legacy: [
+      "陈寿《三国志》评：「识治之良才，管、萧之亚匹」，亦指其「奇谋为短」",
+      "杜甫「出师未捷身先死，长使英雄泪满襟」，定型了后世对其的悲情想象",
+      "《三国演义》将其神化，「借东风」「空城计」多为小说家言，非史实",
+      "与曹操、司马懿并观，常作「治戎之才」与「权谋之才」的对照",
+    ],
+
+    sideMap: {
+      src: __R13,
+      caption: "公元 234 年 · 五丈原对峙，蜀汉与曹魏相持",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "诸葛亮时期 · 三国形势",
+      subtitle: "只保留 208–234 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "208", src: "images/map-zhuge-liang-208.jpg", note: "赤壁之战后，孙刘分荆南，三分之势初成" },
+        { year: "219", src: "images/map-zhuge-liang-219.jpg", note: "刘备取汉中、进位汉中王，蜀汉版图最盛" },
+        { year: "221", src: "images/map-zhuge-liang-221.jpg", note: "刘备称帝，诸葛亮拜相，蜀汉立国" },
+        { year: "234", src: __R13, note: "五丈原相持，亮卒于军中" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《三国志·蜀书·诸葛亮传》", note: "陈寿 撰，附《诸葛亮集》目录" },
+      { text: "《华阳国志》", note: "常璩 撰，记南中与蜀汉政事" },
+      { text: "《资治通鉴》卷六十五–七十二", note: "记赤壁至五丈原" },
+      { text: "《诸葛亮集》", note: "中华书局辑校本，收表、疏、书、教" },
+    ],
+  },
+
+  {
+    id: "liu-yu",
+    name: "刘裕",
+    seal: "宋武",
+    born: "363",
+    died: "422",
+    era: "东晋末 · 南朝宋初",
+    nationality: "祖籍彭城绥舆里，生于晋陵丹徒京口（今江苏镇江）",
+    field: "军事家 · 政治家 · 宋武帝",
+    tagline: "寒门出身的北府兵将领，两次北伐收复两京，最终代晋建宋。",
+    tags: ["南朝", "北伐", "开国皇帝"],
+    avatar: __R18,
+
+    audio: {
+      src: "audio/liu-yu.mp3",
+      title: "刘裕打赢了自己的战争，却还是输给了时间",
+      note: "B 站 BV1tMLx6oE8m · 音频已内嵌",
+    },
+
+    poem: {
+      note: "刘裕无诗作传世：出身行伍，存世文字多为诏令军令。旧传《自君之出矣》实为宋孝武帝刘骏所作，二帝同称「宋」，最易相混。",
+    },
+
+    facts: [
+      { k: "小字", v: "寄奴" },
+      { k: "在位", v: "420–422（永初）" },
+      { k: "立国", v: "宋（刘宋），南朝第一个王朝" },
+      { k: "主要功业", v: "灭南燕、平卢循、灭后秦，一度收复洛阳与长安" },
+    ],
+
+    lede: "刘裕，字寄奴，祖籍彭城，生于京口。家世寒微，早年贩履、耕作，后入北府兵为将。<em>他靠军功一路向上</em>：平定孙恩之乱起家，讨灭桓玄、迎复晋安帝，遂执朝政；继而北伐南燕、西平谯纵、再伐后秦，收复洛阳、长安。义熙年间推行土断、抑制高门、起用寒人，重整东晋末年的财政与军政。公元 420 年受禅称帝，国号宋，两年后崩，谥武皇帝。",
+
+    timeline: [
+      { year: "363", what: "生于晋陵丹徒京口里", note: "祖籍彭城绥舆里，家世寒微" },
+      { year: "约 390s", what: "入北府兵，隶刘牢之麾下", note: "早年贩履为业，从军后以勇悍知名" },
+      { year: "399", what: "随军讨孙恩，以少击众成名", note: "此后累功升迁，成为北府兵重要将领" },
+      { year: "404", what: "起兵讨桓玄，迎晋安帝复位", note: "自此掌握东晋朝政" },
+      { year: "409–410", what: "北伐南燕，破广固，擒慕容超", note: "收复青、兖一带" },
+      { year: "411", what: "平定卢循之乱", note: "卢循自广州北上，一度逼近建康" },
+      { year: "413", what: "灭谯纵，取巴蜀；推行义熙土断", note: "清理侨置郡县，整顿户籍赋役" },
+      { year: "416–418", what: "北伐后秦，克洛阳、长安，后秦亡", note: "东晋南朝北伐战果最大的一次" },
+      { year: "418 后", what: "关中得而复失", note: "留守诸将内讧，赫连勃勃乘机夺取" },
+      { year: "420", what: "受禅称帝，国号宋，改元永初", note: "废晋恭帝，东晋亡" },
+      { year: "422", what: "崩于建康", note: "年六十，谥武皇帝" },
+    ],
+
+    quote: {
+      text: "后世若有幼主，朝事一委宰相，母后不烦临朝。",
+      source: "—— 刘裕临终手诏，见《资治通鉴》卷一一九；《宋书·武帝纪》亦载其诫太子语",
+    },
+
+    impact: [
+      "结束东晋门阀共治的格局，建立南朝第一个王朝，开启刘宋六十年",
+      "义熙土断清理侨置郡县、整顿户籍与赋役，改善财政基础",
+      "以寒人掌机要、抑制高门士族，改变东晋以来士族专权的政治结构",
+      "北伐收复洛阳、长安，为东晋南朝历次北伐中成果最大的一次",
+      "杀禅位之君，开南朝易代之际杀戮旧主的先例",
+    ],
+
+    legacy: [
+      "《宋书》称其沉毅有大度、雄武过人，起于布衣而终成帝业",
+      "辛弃疾以「气吞万里如虎」状其北伐气象，成为后世最著名的评语",
+      "多被视为南朝最有作为的君主之一：军政兼修，节俭自持",
+      "亦有批评：杀戮过甚；关中得而不能守，暴露其用人布局的短处",
+    ],
+
+    images: [
+      { src: __R18, caption: "刘裕像（传世画像）" },
+      { src: __R2, caption: "公元 417 年 · 刘裕北伐灭后秦，克洛阳、长安（江山时序）" },
+      { src: __R0, caption: "公元 409 年 · 北伐南燕前夕的南北形势（江山时序）" },
+    ],
+
+    /* 势力范围示意图（纯 SVG，不依赖任何图片）。
+       regions 里每条：name 名称、d 路径、state = held | contested | lost */
+    sideMap: {
+      src: __R2,
+      caption: "公元 417 年 · 北伐灭后秦，克洛阳、长安",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "刘裕时期 · 疆域演变",
+      subtitle: "只保留义熙年间（404–420）的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "404", src: "images/map-liu-yu-404.jpg", note: "刘裕起兵讨桓玄，迎晋安帝复位，始执朝政" },
+        { year: "409", src: __R0, note: "因南燕屡次侵扰，刘裕出兵北伐南燕" },
+        { year: "417", src: __R2, note: "北伐后秦，克洛阳、长安；次年关中失于胡夏" },
+        { year: "420", src: "images/map-liu-yu-420.jpg", note: "受禅称帝，国号宋，东晋亡" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+
+    sources: [
+      { text: "《宋书·武帝本纪》", note: "沈约 撰" },
+      { text: "《资治通鉴》卷一〇九–一一九", note: "司马光 撰" },
+      { text: "《晋书·安帝纪》《恭帝纪》", note: "记禅代前后事" },
+      { text: "辛弃疾《永遇乐·京口北固亭怀古》", note: "后世文学评价" },
+    ],
+  },
+
+  {
+    id: "li-cunxu",
+    name: "李存勖",
+    seal: "唐庄",
+    born: "885",
+    died: "926",
+    era: "五代 · 后唐",
+    nationality: "沙陀部人，生于晋阳（今山西太原）",
+    field: "军事家 · 后唐开国皇帝",
+    tagline: "十指得天下，数年灭梁灭蜀；却在三年间被伶人困死，身死国灭。",
+    tags: ["后唐", "灭后梁", "伶官"],
+    avatar: __R16,
+
+    poem: {
+      title: "忆仙姿（如梦令）",
+      author: "李存勖（后唐庄宗）",
+      lines: [
+        "曾宴桃源深洞，一曲舞鸾歌凤。",
+        "长记别伊时，和泪出门相送。",
+        "如梦，如梦，残月落花烟重。",
+      ],
+      note: "词牌「如梦令」即由「如梦，如梦」得名",
+    },
+
+    facts: [
+      { k: "小字", v: "亚子" },
+      { k: "在位", v: "923–926（同光）" },
+      { k: "身份", v: "李克用长子，后唐开国皇帝" },
+      { k: "主要功业", v: "柏乡破梁、幽州破契丹、灭后梁、灭前蜀" },
+    ],
+
+    lede: "李存勖，沙陀李氏，李克用长子，小字亚子。908 年嗣晋王位，潞州一战破梁军；910 年柏乡之战以少胜多，917 年幽州之战大破契丹，<em>北方无人能制</em>。923 年称帝，国号唐，同年奇袭汴州，后梁末帝自尽，<em>十七年宿敌一朝而灭</em>；925 年遣郭崇韬灭前蜀，版图极盛。然称帝后宠信伶人、宦官，猜忌功臣，杀郭崇韬、疑李嗣源。926 年邺都兵变，李嗣源入汴，兴教门之变中李存勖为伶人郭从谦所杀，年四十二。",
+
+    timeline: [
+      { year: "885", what: "生于晋阳，李克用长子", note: "沙陀李氏，小字亚子" },
+      { year: "908", what: "李克用卒，嗣晋王位", note: "潞州之战大破梁军，稳住河东" },
+      { year: "910", what: "柏乡之战以少胜多，重创后梁精锐", note: "自此梁晋攻守易势" },
+      { year: "913", what: "攻灭燕国（刘守光），取幽州", note: "河北尽入晋境" },
+      { year: "917", what: "幽州之战大破契丹", note: "耶律阿保机退走，北边遂安" },
+      { year: "923", what: "称帝，国号唐，改元同光；奇袭汴州灭后梁", note: "后梁末帝朱友贞自尽" },
+      { year: "924", what: "定都洛阳，宠任伶人宦官", note: "伶人预政，功臣离心" },
+      { year: "925", what: "遣郭崇韬灭前蜀", note: "两川入版图，旋即杀崇韬" },
+      { year: "926", what: "邺都兵变，李嗣源被推为主", note: "庄宗亲征不利，众叛亲离" },
+      { year: "926", what: "兴教门之变，为伶人郭从谦所杀", note: "年四十二，后唐易主" },
+    ],
+
+    quote: {
+      text: "我于十指上得天下。",
+      source: "——《新五代史·伶官传》所载庄宗自矜之语",
+    },
+
+    impact: [
+      "灭后梁，结束梁晋十七年对峙，后唐成为五代版图最大的王朝",
+      "北破契丹、东灭燕、西灭前蜀，一时号令中原与两川",
+      "以伶人、宦官预政，开五代「伶宦乱政」的恶性范例",
+      "猜忌杀戮功臣，使河东集团内部崩解，直接导致兴教门之变",
+      "其兴亡被欧阳修写入《伶官传序》，成为「忧劳兴国、逸豫亡身」的经典案例",
+    ],
+
+    legacy: [
+      "《新五代史》评：「方其盛也，举天下之豪杰莫能与之争；及其衰也，数十伶人困之」",
+      "史家多称其「将才绝世而帝德不足」，军事天才、政治低能",
+      "伶人郭从谦弑君，被视为五代武人与优伶政治失控的象征",
+      "与柴荣并观，常作「五代两极端」：一以励精图治著称，一以逸豫亡身留训",
+    ],
+
+    images: [
+      { src: __R16, caption: "李存勖像（旧题，后世传摹）" },
+    ],
+
+    sideMap: {
+      src: __R9,
+      caption: "公元 923 年 · 奇袭汴州，灭后梁，建后唐",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "李存勖时期 · 疆域演变",
+      subtitle: "只保留 908–925 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "908", src: "images/map-li-cunxu-908.jpg", note: "嗣晋王位，潞州破梁，河东初定" },
+        { year: "917", src: "images/map-li-cunxu-917.jpg", note: "幽州之战大破契丹，北边遂安" },
+        { year: "923", src: __R9, note: "称帝建后唐，奇袭汴州灭后梁" },
+        { year: "925", src: "images/map-li-cunxu-925.jpg", note: "灭前蜀，版图极盛，然祸机已伏" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《旧五代史·唐书·庄宗纪》", note: "薛居正 等撰" },
+      { text: "《新五代史·唐本纪》《伶官传》", note: "欧阳修 撰" },
+      { text: "《资治通鉴》卷二六六–二七五", note: "记梁晋争衡至后唐初年" },
+      { text: "《五代会要》", note: "王溥 撰，记后唐制度" },
+    ],
+  },
+
+  {
+    id: "chai-rong",
+    name: "柴荣",
+    seal: "周世",
+    born: "921",
+    died: "959",
+    era: "五代 · 后周",
+    nationality: "邢州龙冈（今河北邢台）人",
+    field: "皇帝 · 改革者",
+    tagline: "高平一战立威，毁佛、均税、修汴渠、订刑统；北伐辽取三关三州，功未成而身先死。",
+    tags: ["后周", "显德毁佛", "高平之战"],
+    avatar: __R15,
+
+    poem: {
+      note: "柴荣无诗作传世：其存世文字以诏令为主（均田赋、毁佛、修汴渠诸诏），见《五代会要》。",
+    },
+
+    facts: [
+      { k: "庙号谥号", v: "世宗 · 睿武孝文皇帝" },
+      { k: "在位", v: "954–959（显德）" },
+      { k: "身份", v: "郭威养子（妻侄），后周第二位皇帝" },
+      { k: "主要功业", v: "高平之战、显德毁佛、三征南唐取淮南、北伐辽取三关" },
+    ],
+
+    lede: "柴荣，郭威妻侄、养子。954 年即位不足一月，北汉与辽联军来攻，<em>高平一战亲自督战</em>，反败为胜，由此立威。此后六年推行全面改革：废寺院三万余所、括寺田与铜像铸钱，均定田赋、疏浚汴渠以通江淮漕运，订《大周刑统》为后世《宋刑统》蓝本。军事上三征南唐，取淮南十四州；959 年北伐辽国，<em>月余连下三关三州</em>，正欲取幽州而病发班师，同年崩于开封，年三十九。次年陈桥兵变，赵匡胤代周建宋。",
+
+    timeline: [
+      { year: "921", what: "生于邢州龙冈", note: "郭威妻侄，后收为养子" },
+      { year: "950", what: "郭威起兵建后周，柴荣镇守邺都", note: "后汉隐帝诛郭威在京家属，两家同难" },
+      { year: "953", what: "任开封府尹，封晋王", note: "储位已定" },
+      { year: "954", what: "郭威崩，柴荣即位；高平之战大破北汉、辽联军", note: "亲冒矢石督战，斩溃将以立军法" },
+      { year: "955", what: "显德毁佛：废寺院三万余所", note: "铜像铸「周元通宝」，僧尼还俗" },
+      { year: "955–958", what: "三征南唐，取淮南十四州", note: "南唐去帝号称臣" },
+      { year: "958", what: "疏浚汴河，复江淮漕运；颁《大周刑统》", note: "又均定田赋、整顿科举" },
+      { year: "959", what: "北伐辽，取瀛、莫、易三州与瓦桥等三关", note: "欲取幽州，病作而还" },
+      { year: "959", what: "崩于开封，年三十九", note: "幼子柴宗训即位" },
+      { year: "960", what: "陈桥兵变，赵匡胤代周建宋", note: "后周基业尽为宋所承" },
+    ],
+
+    quote: {
+      text: "朕当以十年开拓天下，十年养百姓，十年致太平足矣。",
+      source: "——《旧五代史·周书·世宗纪》（史书载其语）",
+    },
+
+    impact: [
+      "高平之战稳住后周政权，并借此整编禁军，奠定殿前军体系",
+      "显德毁佛废寺三万余所，括铜铸钱、僧尼还俗，短期大增财政与劳力",
+      "均定田赋、疏浚汴渠，恢复江淮漕运，为北宋漕运体系奠基",
+      "《大周刑统》体例为《宋刑统》所承，影响宋初法制",
+      "北伐取三关三州，为宋初边防与「幽云」议题留下直接遗产",
+    ],
+
+    legacy: [
+      "《旧五代史》称其「临事明敏」，「应机决策，出人意表」",
+      "后世多以「五代第一明君」相称，惜其功业未半而崩",
+      "史家常设想「若柴荣不死」，作为宋初统一进程的对照命题",
+      "毁佛之举与宇文邕并称，评价同样两极",
+    ],
+
+    images: [
+      { src: __R15, caption: "柴荣像（旧题，后世传摹）" },
+    ],
+
+    sideMap: {
+      src: __R12,
+      caption: "公元 959 年 · 北伐辽国，收复瀛、莫、易三州与三关",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "柴荣时期 · 疆域演变",
+      subtitle: "只保留 954–959 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "954", src: "images/map-chai-rong-954.jpg", note: "即位之初，高平一战击退北汉与辽" },
+        { year: "955", src: "images/map-chai-rong-955.jpg", note: "显德毁佛、整顿税赋，国力渐复" },
+        { year: "958", src: "images/map-chai-rong-958.jpg", note: "三征南唐，取淮南十四州" },
+        { year: "959", src: __R12, note: "北伐取三关三州，功未成而崩" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《旧五代史·周书·世宗纪》", note: "薛居正 等撰" },
+      { text: "《新五代史·周本纪》", note: "欧阳修 撰" },
+      { text: "《资治通鉴》卷二九一–二九四", note: "记显德年间军政" },
+      { text: "《五代会要》", note: "王溥 撰，记制度与毁佛诏令" },
+    ],
+  },
+
+  {
+    id: "yue-fei",
+    name: "岳飞",
+    seal: "岳王",
+    born: "1103",
+    died: "1142",
+    era: "南宋 · 高宗朝",
+    nationality: "相州汤阴（今河南汤阴）人",
+    field: "军事家 · 抗金名将",
+    tagline: "岳家军屡破金军，郾城一战直逼朱仙镇；终以「莫须有」三字死于风波亭。",
+    tags: ["南宋", "抗金", "岳家军"],
+    avatar: __R1,
+
+    audio: {
+      pos: "poem",
+      src: "audio/yue-fei.mp3",
+      title: "满江红 · 怒发冲冠（朗诵节选）",
+      note: "51 秒 · 来源：B 站 BV1QMLX6rEmN，UP 主「南岭士燮」",
+    },
+
+    poem: {
+      title: "满江红 · 怒发冲冠",
+      author: "岳飞（旧题）",
+      lines: [
+        "怒发冲冠，凭栏处、潇潇雨歇。",
+        "抬望眼，仰天长啸，壮怀激烈。",
+        "三十功名尘与土，八千里路云和月。",
+        "莫等闲、白了少年头，空悲切。",
+        "靖康耻，犹未雪；臣子恨，何时灭。",
+        "驾长车，踏破贺兰山缺。",
+        "壮志饥餐胡虏肉，笑谈渴饮匈奴血。",
+        "待从头、收拾旧山河，朝天阙。",
+      ],
+      note: "明人始见于徐阶编《岳集》；真伪学界仍有争议（余嘉锡、夏承焘等疑为明人拟作），故标「旧题」",
+    },
+
+    facts: [
+      { k: "字", v: "鹏举" },
+      { k: "官职", v: "湖北路荆襄潭州制置使、枢密副使" },
+      { k: "身后", v: "孝宗昭雪，谥武穆；宁宗追封鄂王" },
+      { k: "主要战役", v: "收复襄阳六郡、郾城大捷、颍昌大捷" },
+    ],
+
+    lede: "岳飞，相州汤阴人，少负气节、家贫力学。1122 年应募从军，靖康之变后转战江淮。<em>1134 年收复襄阳六郡</em>，是为南宋立国以来第一次大规模收复失地；此后连年北伐，岳家军以「冻死不拆屋，饿死不掳掠」闻名。1140 年金兀术南侵，岳飞于郾城、颍昌连破其拐子马，前锋进抵朱仙镇，<em>距开封仅四十五里</em>。同年被十二道金牌召还，次年被解除兵权，1142 年以「莫须有」罪名遇害于临安，年三十九。",
+
+    timeline: [
+      { year: "1103", what: "生于相州汤阴农家", note: "传说生时有大禽若鹄鸣于屋上，因名" },
+      { year: "1122", what: "应募从军", note: "时年二十，隶于真定府路" },
+      { year: "1127", what: "靖康之变，北宋亡", note: "岳飞上书请战，反以越职夺官" },
+      { year: "1130", what: "收复建康（今南京）", note: "金军北撤，岳部邀击获胜" },
+      { year: "1134", what: "第一次北伐，收复襄阳六郡", note: "襄、郢、随、唐、邓、信阳" },
+      { year: "1136", what: "第二次北伐，兵临蔡州", note: "母丧丁忧，仍受诏起复" },
+      { year: "1140", what: "郾城、颍昌大捷，进军朱仙镇", note: "破拐子马，距开封四十五里" },
+      { year: "1141", what: "十二道金牌召还，解除兵权", note: "改任枢密副使，旋即罢" },
+      { year: "1142", what: "以「莫须有」遇害于临安", note: "年三十九，子岳云同死" },
+      { year: "1162", what: "孝宗为其昭雪", note: "追复原官，以礼改葬，谥武穆" },
+    ],
+
+    quote: {
+      text: "文臣不爱钱，武臣不惜死，天下太平矣。",
+      source: "——《宋史·岳飞传》",
+    },
+
+    impact: [
+      "南宋立国后首次大规模收复失地（襄阳六郡），稳定长江中游防线",
+      "岳家军纪律严明，成为后世「军纪」的典范表述",
+      "郾城、颍昌之战以步制骑，破金军拐子马，战术上具示范意义",
+      "其死使南宋主战力量受挫，绍兴和议遂成，南北对峙定型",
+      "身后成为「忠」的文化符号，历代追封、立庙不绝",
+    ],
+
+    legacy: [
+      "《宋史》称其「忠愤激烈」，「好贤礼士，览经史，雅歌投壶」",
+      "孝宗昭雪、宁宗追封鄂王，明清屡加祭祀，杭州岳王庙香火至今",
+      "「莫须有」成为后世指称诬陷的固定成语",
+      "《满江红·怒发冲冠》旧题岳飞，真伪学界仍有争议，引用宜注明",
+    ],
+
+    images: [
+      { src: __R1, caption: "岳飞像（旧题，明清以来传摹）" },
+    ],
+
+    sideMap: {
+      src: __R11,
+      caption: "公元 1140 年 · 岳飞北伐，郾城、颍昌大捷",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "岳飞时期 · 宋金形势",
+      subtitle: "只保留 1127–1142 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "1127", src: "images/map-yue-fei-1127.jpg", note: "靖康之变，北宋亡，宋室南渡" },
+        { year: "1134", src: "images/map-yue-fei-1134.jpg", note: "收复襄阳六郡，长江中游转危为安" },
+        { year: "1140", src: __R11, note: "郾城、颍昌大捷，前锋至朱仙镇" },
+        { year: "1142", src: "images/map-yue-fei-1142.jpg", note: "绍兴和议成，宋金以淮—大散关为界" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《宋史·岳飞传》", note: "脱脱 等撰" },
+      { text: "《金佗稡编》《金佗续编》", note: "岳珂 编，岳飞文集与事迹" },
+      { text: "《建炎以来系年要录》", note: "李心传 撰，记高宗朝军政" },
+      { text: "《三朝北盟会编》", note: "徐梦莘 编，宋金交涉资料" },
+    ],
+  },
+
+  {
+    id: "xiao-yan",
+    name: "萧衍",
+    seal: "梁武",
+    born: "464",
+    died: "549",
+    era: "南朝 · 梁",
+    nationality: "南兰陵（今江苏常州）人，生于秣陵",
+    field: "皇帝 · 文学家 · 佛教护持者",
+    tagline: "在位四十八年，江南文教极盛；晚年佞佛宽纵，侯景之乱中饿死台城。",
+    tags: ["南梁", "崇佛", "侯景之乱"],
+    avatar: __R17,
+
+    poem: {
+      title: "河中之水歌",
+      author: "萧衍（梁武帝）",
+      lines: [
+        "河中之水向东流，洛阳女儿名莫愁。",
+        "莫愁十三能织绮，十四采桑南陌头。",
+        "十五嫁为卢家妇，十六生儿字阿侯。",
+      ],
+      note: "《玉台新咏》录，旧题梁武帝作",
+    },
+
+    facts: [
+      { k: "字", v: "叔达" },
+      { k: "在位", v: "502–549（天监至太清，共 48 年）" },
+      { k: "都城", v: "建康（今南京）" },
+      { k: "主要事迹", v: "代齐建梁、制礼作乐、三度舍身同泰寺、侯景之乱" },
+    ],
+
+    lede: "萧衍，南兰陵萧氏，早年为竟陵王西邸「八友」之一，以文才知名。502 年代齐称帝，国号梁。<em>前期励精图治</em>：制礼作乐、编修五礼、优容士人，天监年间江南文教冠于南朝。中年以后笃信佛法，三度舍身同泰寺，群臣以钱奉赎；又作《断酒肉文》，汉传佛教素食之制自此而始。晚年宽纵宗室、纳降将侯景，548 年侯景举兵围台城，次年城陷，<em>八十六岁的萧衍幽居净居殿而崩</em>，江南残破。",
+
+    timeline: [
+      { year: "464", what: "生于秣陵，萧顺之之子", note: "南兰陵萧氏，齐高帝萧道成族弟一支" },
+      { year: "约 487", what: "为竟陵王萧子良西邸「八友」之一", note: "与沈约、谢朓等交游，以文学知名" },
+      { year: "502", what: "起兵讨东昏侯，代齐称帝，国号梁", note: "改元天监，时年三十八" },
+      { year: "502–519", what: "天监之治：制礼作乐、修《五礼》", note: "江南文教鼎盛，士人归心" },
+      { year: "511 前后", what: "作《断酒肉文》，敕僧尼断肉", note: "汉传佛教素食传统由此确立" },
+      { year: "527", what: "第一次舍身同泰寺", note: "群臣以一亿钱赎" },
+      { year: "529", what: "第二次舍身同泰寺", note: "再以钱赎，朝野震动" },
+      { year: "546", what: "第三次舍身同泰寺", note: "赎身钱至两亿" },
+      { year: "547", what: "纳东魏降将侯景", note: "贪其地而不知其人，祸自此始" },
+      { year: "548", what: "侯景举兵，围建康台城", note: "宗室诸王拥兵不救" },
+      { year: "549", what: "台城陷，崩于净居殿", note: "年八十六，在位四十八年" },
+    ],
+
+    quote: {
+      text: "夫食肉者，断大慈种。",
+      source: "—— 萧衍《断酒肉文》（为其所撰文告之句）",
+    },
+
+    impact: [
+      "在位近半世纪，江南文教、佛学、类书编修（《华林遍略》）达到南朝高峰",
+      "制礼作乐、修定五礼，为后世礼制提供文本基础",
+      "《断酒肉文》确立汉传佛教素食戒律，影响延续至今",
+      "三度舍身同泰寺，寺院经济与僧团势力空前膨胀",
+      "侯景之乱使建康焚毁、江南户口大减，南朝由盛转衰",
+    ],
+
+    legacy: [
+      "史家多评为「文治有余、武备不足」：博学能文而拙于驭将",
+      "佛教史家尊其为护法帝王，士人则讥其佞佛误国",
+      "《梁书》称其「洞达儒玄」，亦记其晚年「政刑弛紊」",
+      "侯景之乱常与「宽纵宗室、纳降失察」并论，为南朝转折点",
+    ],
+
+    images: [
+      { src: __R17, caption: "萧衍像（旧题「梁武帝真像」）" },
+    ],
+
+    sideMap: {
+      src: __R7,
+      caption: "公元 502 年 · 萧衍代齐建梁，改元天监",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "萧衍时期 · 疆域演变",
+      subtitle: "只保留 502–549 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "502", src: __R7, note: "代齐建梁，改元天监，江南初定" },
+        { year: "520", src: "images/map-xiao-yan-520.jpg", note: "天监之后，梁境安稳，文教鼎盛" },
+        { year: "548", src: "images/map-xiao-yan-548.jpg", note: "侯景举兵南下，围建康台城" },
+        { year: "549", src: "images/map-xiao-yan-549.jpg", note: "台城陷落，萧衍崩，梁室名存实亡" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《梁书·武帝本纪》", note: "姚思廉 撰" },
+      { text: "《南史·梁本纪》", note: "李延寿 撰" },
+      { text: "《资治通鉴》卷一四五–一六二", note: "记天监之治至侯景之乱" },
+      { text: "萧衍《断酒肉文》", note: "见《广弘明集》卷二十六" },
+    ],
+  },
+
+  {
+    id: "gao-huan",
+    name: "高欢",
+    seal: "齐神",
+    born: "496",
+    died: "547",
+    era: "北朝 · 东魏",
+    nationality: "渤海蓨（今河北景县）人，生于怀朔镇，鲜卑化汉人",
+    field: "军事家 · 东魏权臣",
+    tagline: "韩陵一战定河北，邙山再破西魏；玉壁城下折戟，敕勒歌里收场。",
+    tags: ["东魏", "北齐", "玉壁之战"],
+
+    avatar: "images/avatar-gao-huan.jpg",
+
+    poem: {
+      note: "高欢无诗作传世。其名与《敕勒歌》相连，然歌为斛律金所唱（546 年玉壁退兵后，高欢令其唱此歌，自和之，哀感流涕），非高欢自作。",
+    },
+
+    facts: [
+      { k: "字", v: "贺六浑" },
+      { k: "身份", v: "东魏丞相、渤海王；北齐追尊神武帝" },
+      { k: "起家", v: "怀朔镇兵户，六镇起义中辗转归尔朱荣" },
+      { k: "主要战事", v: "韩陵之战、沙苑之败、邙山大捷、玉壁之挫" },
+    ],
+
+    lede: "高欢，渤海高氏而生于怀朔镇，鲜卑化之汉人。六镇乱起，辗转归尔朱荣；530 年尔朱荣死，他收其部众，531 年起兵信都。<em>532 年韩陵一战大破尔朱氏</em>，入洛阳执朝政；534 年孝武帝西奔关中，他另立孝静帝、迁都邺城，<em>东西魏由此分裂</em>。此后与宇文泰屡战：537 年沙苑惨败，543 年邙山雪耻；546 年围攻玉壁，韦孝宽坚守五十余日，士卒死者七万，<em>高欢忧愤成疾</em>，547 年卒于晋阳，年五十二。其子高洋 550 年代魏建齐，追尊为神武帝。",
+
+    timeline: [
+      { year: "496", what: "生于怀朔镇", note: "渤海高氏后裔，家世已同鲜卑兵户" },
+      { year: "525", what: "六镇起义，辗转于杜洛周、葛荣军中", note: "后叛归尔朱荣，为其亲信" },
+      { year: "530", what: "尔朱荣被孝庄帝所杀，收其部众", note: "据晋阳，渐成一方之主" },
+      { year: "531", what: "起兵信都，讨尔朱氏", note: "立元朗为帝，号令河北" },
+      { year: "532", what: "韩陵之战大破尔朱氏，入洛阳", note: "改立孝武帝，执掌朝政" },
+      { year: "534", what: "孝武帝西奔，另立孝静帝，迁都邺", note: "东魏始，与西魏对峙" },
+      { year: "537", what: "沙苑之战大败于宇文泰", note: "丧甲士八万，东魏元气一挫" },
+      { year: "543", what: "邙山之战大破西魏", note: "宇文泰几乎被俘，关中震恐" },
+      { year: "546", what: "玉壁之战，韦孝宽坚守不克", note: "围城五十余日，死者七万，退兵" },
+      { year: "547", what: "卒于晋阳，年五十二", note: "子高澄继；550 年高洋建北齐，追尊神武" },
+    ],
+
+    impact: [
+      "收尔朱氏余部、定河北，奠定高氏政权基础，直接催生北齐",
+      "534 年迁都邺城，东西魏分裂格局定型，直至北周灭齐",
+      "邙山之战重创西魏，使关中数年不敢东出",
+      "玉壁之败暴露其攻坚短板，也成为其生命终点",
+      "其政权依靠六镇鲜卑武人，与宇文泰的「关中本位」形成两种国家路径",
+    ],
+
+    legacy: [
+      "《北齐书》称其「机谋深远」，「抚纳将士，得其死力」",
+      "玉壁退兵后令斛律金唱《敕勒歌》，「哀感流涕」，为北朝最动人的一幕",
+      "与宇文泰并称「双雄」：一据关东富庶，一据关中和武川集团",
+      "后世多认为北齐之暴政根于高氏家风，而基业实成于高欢",
+    ],
+
+    sideMap: {
+      src: __R4,
+      caption: "公元 534 年 · 孝武帝西奔，东西魏分裂",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "高欢时期 · 东西魏对峙",
+      subtitle: "只保留 534–546 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "534", src: __R4, note: "迁都邺城，东魏立，东西对峙成形" },
+        { year: "537", src: "images/map-gao-huan-537.jpg", note: "沙苑之战大败，东魏丧师八万" },
+        { year: "543", src: "images/map-gao-huan-543.jpg", note: "邙山之战大破西魏，宇文泰几不免" },
+        { year: "546", src: "images/map-gao-huan-546.jpg", note: "玉壁城下折戟，死者七万而退" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《北齐书·神武帝纪》", note: "李百药 撰" },
+      { text: "《北史·齐本纪》", note: "李延寿 撰" },
+      { text: "《周书·文帝纪》《韦孝宽传》", note: "西魏视角，玉壁守城最详" },
+      { text: "《资治通鉴》卷一五五–一六〇", note: "记东西魏历次大战" },
+    ],
+  },
+
+  {
+    id: "chen-baxian",
+    name: "陈霸先",
+    seal: "陈武",
+    born: "503",
+    died: "559",
+    era: "南朝 · 陈",
+    nationality: "吴兴长城（今浙江长兴）人",
+    field: "军事家 · 陈朝开国皇帝",
+    tagline: "从油库小吏做到开国皇帝，平侯景、拒北齐，南朝最后一位创业者。",
+    tags: ["南陈", "侯景之乱", "开国皇帝"],
+
+    avatar: "images/avatar-chen-baxian.jpg",
+
+    poem: {
+      note: "陈霸先无诗作传世：出身行伍，不好文事，现存文字为诏令与战报，见《陈书·高祖纪》。",
+    },
+
+    facts: [
+      { k: "字", v: "兴国" },
+      { k: "在位", v: "557–559（永定）" },
+      { k: "出身", v: "寒微，早年为里司、油库吏" },
+      { k: "主要功业", v: "平侯景之乱、拒北齐、代梁建陈" },
+    ],
+
+    lede: "陈霸先，吴兴长城人，出身寒微，早年做过里司、油库吏，后以军功起家。<em>548 年侯景之乱起</em>，他从始兴北上勤王，552 年与王僧辩会师，破建康、平侯景。555 年王僧辩迎北齐扶植的萧渊明，陈霸先袭杀之、改立敬帝；<em>556 年大破北齐军于建康</em>，稳住江东残局。557 年受禅称帝，国号陈，都建康，是为南朝最后一个王朝。559 年崩，年五十七，侄陈蒨继位，即陈文帝。",
+
+    timeline: [
+      { year: "503", what: "生于吴兴长城，家世寒微", note: "早年为里司、油库吏" },
+      { year: "544", what: "平李贲之乱，以军功知名", note: "任西江督护、高要太守" },
+      { year: "548", what: "侯景之乱起，自始兴起兵勤王", note: "岭南至建康，转战数千里" },
+      { year: "552", what: "与王僧辩会师，破建康、平侯景", note: "侯景败死，江南初定" },
+      { year: "555", what: "袭杀王僧辩，改立敬帝", note: "王僧辩迎北齐萧渊明，陈霸先不从" },
+      { year: "556", what: "大破北齐军于建康", note: "江东残局赖以保全" },
+      { year: "557", what: "受禅称帝，国号陈", note: "改元永定，南朝最后一朝开国" },
+      { year: "559", what: "崩，年五十七", note: "侄陈蒨即位，是为陈文帝" },
+      { year: "589", what: "陈亡于隋", note: "其侄孙陈叔宝（后主）降隋" },
+    ],
+
+    impact: [
+      "平定侯景之乱，结束江南自 548 年以来的大破坏",
+      "击退北齐干涉，使南朝得以延续三十余年",
+      "以寒人起家称帝，是南朝门第政治的一次突破",
+      "陈朝版图最小、国力最弱，为南朝收缩期的开端",
+      "其创业路径（军功→执政→受禅）与刘裕如出一辙，只是规模更小",
+    ],
+
+    legacy: [
+      "《陈书》称其「英略冠时」，「雄武过人」，起于布衣而至大位",
+      "姚察评其「承丧乱之余，保江东之地」，功在存续而非开拓",
+      "与刘裕并观：同为寒门军功、同以平乱起家、同代前朝而帝",
+      "陈朝三世而衰，其子孙陈顼、陈叔宝的困局，源头在这位开国者的家底",
+    ],
+
+    sideMap: {
+      src: __R5,
+      caption: "公元 552 年 · 侯景之乱平定，建康收复",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "陈霸先时期 · 平乱与开国",
+      subtitle: "只保留 552–559 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "552", src: __R5, note: "与王僧辩会师破建康，侯景败死" },
+        { year: "556", src: "images/map-chen-baxian-556.jpg", note: "大破北齐军，江东残局得保" },
+        { year: "557", src: "images/map-chen-baxian-557.jpg", note: "受禅称帝，国号陈，南朝最后一朝" },
+        { year: "559", src: "images/map-chen-baxian-559.jpg", note: "陈霸先崩，陈文帝继位" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《陈书·高祖纪》", note: "姚思廉 撰" },
+      { text: "《南史·陈本纪》", note: "李延寿 撰" },
+      { text: "《梁书·侯景传》", note: "侯景之乱本末" },
+      { text: "《资治通鉴》卷一六二–一六七", note: "记侯景之乱至陈朝建立" },
+    ],
+  },
+
+  {
+    id: "chen-xu",
+    name: "陈顼",
+    seal: "陈宣",
+    born: "530",
+    died: "582",
+    era: "南朝 · 陈",
+    nationality: "吴兴长城（今浙江长兴）人",
+    field: "皇帝 · 陈宣帝",
+    tagline: "太建北伐一度尽收淮南，四年后吕梁一败，所得尽失。",
+    tags: ["南陈", "太建北伐", "淮南"],
+
+    avatar: "images/avatar-chen-xu.jpg",
+
+    poem: {
+      note: "陈顼既无诗作传世，亦无可靠语录留存：现存文字为诏令，见《陈书·宣帝纪》。现存南朝帝王中能文者，多在其前后（如梁武帝、陈后主）。",
+    },
+
+    facts: [
+      { k: "字", v: "绍世" },
+      { k: "在位", v: "569–582（太建）" },
+      { k: "身份", v: "陈文帝之弟，陈朝第四位皇帝" },
+      { k: "主要事迹", v: "废侄自立、太建北伐取淮南、吕梁之败失淮南" },
+    ],
+
+    lede: "陈顼，陈文帝陈蒨之弟。568 年文帝崩，遗诏以其辅政，辅佐幼主陈伯宗；<em>569 年废伯宗自立</em>，改元太建。在位前期政尚宽简，江南稍安。<em>573 年遣吴明彻北伐</em>，乘北齐衰乱取淮南数州，陈朝版图一时北推到淮；然 577 年北周灭齐，周军顺势南下，579 年吕梁之役吴明彻被俘，<em>淮南得而复失</em>。582 年崩，子陈叔宝继位，即后来的陈后主。",
+
+    timeline: [
+      { year: "530", what: "生于吴兴长城，陈道谭次子", note: "陈武帝陈霸先之侄，文帝陈蒨之弟" },
+      { year: "568", what: "陈文帝崩，受遗诏辅政", note: "辅佐幼主陈伯宗（废帝）" },
+      { year: "569", what: "废陈伯宗自立，改元太建", note: "陈朝唯一的「叔夺侄位」" },
+      { year: "573", what: "遣吴明彻北伐，取淮南数州", note: "乘北齐内乱，兵锋至淮" },
+      { year: "577", what: "北周灭北齐，南北形势骤变", note: "陈军顿于淮南，直面周师" },
+      { year: "579", what: "吕梁之败，吴明彻被俘", note: "淮南得而复失，精锐尽丧" },
+      { year: "582", what: "崩，子陈叔宝继位", note: "年五十三，陈后主即位" },
+      { year: "589", what: "隋灭陈，南朝终结", note: "距其卒仅七年" },
+    ],
+
+    impact: [
+      "太建北伐是陈朝立国以来最大的一次扩张，一度尽有淮南之地",
+      "废侄自立虽稳住政局，却也开了陈朝宗室相代的先例",
+      "吕梁之败使陈朝丧失最后一批能战之将与精锐，国防从此不振",
+      "其在位期间江南经济稍复，为隋灭陈前的最后一段安定",
+      "死后七年陈亡，南朝一百七十年历史至此结束",
+    ],
+
+    legacy: [
+      "《陈书》称其「性宽厚」，「雅有识度」，亦惜其用兵淮南而失于后图",
+      "史家常以「得淮南而不能守」评太建北伐，与刘裕「得关中而不能守」并观",
+      "陈后主之亡常被回溯至宣帝晚年：人才凋零、武备空虚",
+      "与萧衍、陈霸先并看，构成南朝「盛—衰—亡」的完整曲线",
+    ],
+
+    sideMap: {
+      src: __R6,
+      caption: "公元 573 年 · 太建北伐，陈军取淮南",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "陈顼时期 · 陈朝盛衰",
+      subtitle: "只保留 569–582 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "569", src: "images/map-chen-xu-569.jpg", note: "废侄自立，改元太建，陈朝政局初定" },
+        { year: "573", src: __R6, note: "太建北伐取淮南，陈朝版图最盛" },
+        { year: "577", src: "images/map-chen-xu-577.jpg", note: "北周灭北齐，北方一统，陈面临周师" },
+        { year: "582", src: "images/map-chen-xu-582.jpg", note: "淮南已失，陈顼崩，陈后主继位" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《陈书·宣帝纪》", note: "姚思廉 撰" },
+      { text: "《南史·陈本纪》", note: "李延寿 撰" },
+      { text: "《资治通鉴》卷一七〇–一七五", note: "记太建北伐与吕梁之败" },
+      { text: "《陈书·吴明彻传》", note: "北伐主将本末" },
+    ],
+  },
+
+  {
+    id: "yu-wen-yong",
+    name: "宇文邕",
+    seal: "周武",
+    born: "543",
+    died: "578",
+    era: "北朝 · 北周",
+    nationality: "代郡武川（今内蒙古武川）人，生于同州",
+    field: "皇帝 · 军事家 · 改革者",
+    tagline: "诛权臣、毁佛寺、扩府兵，灭北齐统一北方，三十六岁病逝于亲征途中。",
+    tags: ["北周", "灭北齐", "建德毁佛"],
+    avatar: __R19,
+
+    audio: {
+      src: "audio/yu-wen-yong.mp3",
+      title: "统一天下近在咫尺，北周武帝终究还是倒在了黎明前夜",
+      note: "B 站 BV14fdHBmEQJ · 音频已内嵌",
+    },
+
+    poem: {
+      note: "宇文邕无诗作传世：现存文字多为诏令、石刻（如建德毁佛诏）。北朝帝王能诗者，唯北魏孝文帝、北周明帝数人而已。",
+    },
+
+    facts: [
+      { k: "庙号谥号", v: "高祖 · 武皇帝" },
+      { k: "在位", v: "560–578（保定 / 天和 / 建德 / 宣政）" },
+      { k: "身份", v: "宇文泰第四子，北周第三位皇帝" },
+      { k: "主要功业", v: "诛宇文护亲政、建德毁佛、灭北齐统一北方" },
+    ],
+
+    lede: "宇文邕，宇文泰第四子。560 年明帝被废后由宇文护迎立，<em>前十二年只是傀儡</em>；572 年诛宇文护，始亲政。此后力行改革：废佛道二教、释放寺户充实府兵与财政，颁《刑书要制》、统一度量衡、整顿吏治。575 年起连年伐齐，577 年破晋阳、克邺城，灭北齐，<em>结束北方近半个世纪的分裂</em>。578 年亲征突厥途中病卒于云阳宫，年三十六。其制度遗产为隋唐统一奠定基础。",
+
+    timeline: [
+      { year: "543", what: "生于同州，宇文泰第四子", note: "母叱奴氏，出身鲜卑贵族" },
+      { year: "557", what: "北周建立，宇文觉称帝", note: "宇文邕封公，未预朝政" },
+      { year: "560", what: "明帝崩，宇文护迎立宇文邕为帝", note: "年十八，朝政尽出宇文护之手" },
+      { year: "561", what: "改元保定", note: "与突厥联姻、与北齐连年交兵" },
+      { year: "572", what: "诛宇文护，亲政；改元建德", note: "隐忍十二年，一朝除权臣" },
+      { year: "574", what: "建德三年：断佛、道二教", note: "经像悉毁，沙门道士还民，寺产入官" },
+      { year: "575", what: "建德四年：首次大举伐齐", note: "攻洛阳不利而还" },
+      { year: "576", what: "建德五年：再伐齐，克晋州平阳", note: "齐后主自毁长城，杀斛律光在前" },
+      { year: "577", what: "建德六年：破晋阳、克邺城，北齐亡", note: "北方重归统一" },
+      { year: "578", what: "宣政元年：亲征突厥，崩于云阳宫", note: "年三十六，子宇文赟继位" },
+    ],
+
+    quote: {
+      text: "初断佛、道二教，经像悉毁，罢沙门、道士，并令还民。",
+      source: "——《周书·武帝纪》建德三年（史书记事之文，非口谕原话）",
+    },
+
+    impact: [
+      "灭北齐，结束北魏分裂以来北方近半世纪的对峙，为隋统一全国铺路",
+      "废佛道二教、括寺户为编民，短期大幅扩充兵源与财政收入",
+      "扩大府兵制、募百姓充兵，强化中央对军权的直接控制",
+      "颁《刑书要制》、统一度量衡、整顿吏治，开隋唐制度之先声",
+      "释放北齐境内奴婢为平民，缓和灭国后的社会矛盾",
+    ],
+
+    legacy: [
+      "《周书》称其沉毅有智谋、英威电发，躬履节俭、勤于政事",
+      "后世多以「周武帝灭佛」为其标志性事件，评价两极",
+      "史家多认为其早逝使北周失去压制外戚的力量，终为杨坚所代",
+      "与北齐后主对照，常被举为「勤政兴国」与「荒怠亡国」的范例",
+    ],
+
+    images: [
+      { src: __R19, caption: "宇文邕像（《历代帝王图》系统，旧题）" },
+    ],
+
+    sideMap: {
+      src: __R14,
+      caption: "公元 577 年 · 北周灭北齐，北方再统一",
+      credit: "江山时序",
+    },
+
+    mapSeries: {
+      title: "宇文邕时期 · 疆域演变",
+      subtitle: "只保留 560–577 年的四个节点；其余年份请到江山时序查看。",
+      frames: [
+        { year: "560", src: "images/map-yu-wen-yong-560.jpg", note: "宇文邕即位，朝政仍由宇文护把持" },
+        { year: "572", src: "images/map-yu-wen-yong-572.jpg", note: "诛宇文护亲政，改元建德" },
+        { year: "576", src: "images/map-yu-wen-yong-576.jpg", note: "再伐北齐，克晋州平阳，直逼晋阳" },
+        { year: "577", src: __R14, note: "破晋阳、克邺城，北齐亡，北方统一" },
+      ],
+      credit: "疆域图源：江山时序（deanchen.me/jiangshan-map）",
+      url: "https://deanchen.me/jiangshan-map/",
+    },
+
+    sources: [
+      { text: "《周书·武帝本纪》", note: "令狐德棻 等撰" },
+      { text: "《北史·周本纪》", note: "李延寿 撰" },
+      { text: "《资治通鉴》卷一六八–一七三", note: "记建德伐齐与灭齐始末" },
+      { text: "《隋书·食货志》《隋书·礼仪志》", note: "述府兵与制度沿革" },
+    ],
+  },
+
+];
+
+/* ══════════════════════════════════════════════════════════════════════
+   渲染
+   ══════════════════════════════════════════════════════════════════════ */
+const DASH = "—";
+const esc = (s) => String(s == null ? "" : s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+/* [R2] 仅允许 <em> 富文本（简介里的重点句），其余标签一律转义 */
+const rich = (s) => esc(s)
+  .replace(/&lt;em&gt;/g, "<em>").replace(/&lt;\/em&gt;/g, "</em>");
+const $ = (id) => document.getElementById(id);
+
+let state = { q: "", eras: [], sort: "time" };
+
+function byBirth() {
+  return FIGURES.slice().sort((a, b) => {
+    const ya = parseInt(String(a.born || "").replace(/\D/g, ""), 10);
+    const yb = parseInt(String(b.born || "").replace(/\D/g, ""), 10);
+    if (isNaN(ya) && isNaN(yb)) return 0;
+    if (isNaN(ya)) return 1;
+    if (isNaN(yb)) return -1;
+    return ya - yb;
+  });
+}
+
+function order() {
+  return state.sort === "added" ? FIGURES.slice().reverse() : byBirth();
+}
+
+/* [R2] 时代桶：era 是「北朝 · 北魏」这类复合串，直接按整串筛选等于一人一标签。
+   改为从 era / nationality / tags 里嗅出朝代桶，一个人可属多桶，标签可多选叠加。 */
+const ERA_BUCKETS = [
+  ["汉末三国", /东汉末|三国|蜀汉/],
+  ["东晋", /东晋/],
+  ["十六国", /十六国|前秦|后秦|西燕|南燕|北燕|北凉|西凉|胡夏|仇池/],
+  ["南朝", /南朝|刘宋|萧梁|陈朝/],
+  ["北朝", /北朝|北魏|东魏|西魏|北齐|北周/],
+  ["五代", /五代|后梁|后唐|后晋|后汉|后周/],
+  ["宋金", /南宋|北宋|金朝/],
+];
+
+function eraTags(f) {
+  const hay = [f.era, f.nationality, (f.tags || []).join(" ")].join(" ");
+  return ERA_BUCKETS.filter(([, re]) => re.test(hay)).map(([name]) => name);
+}
+
+function eras() {
+  return ["all", ...ERA_BUCKETS.map(([name]) => name)];
+}
+
+function searchBlob(f) {
+  const strip = (s) => String(s || "").replace(/<[^>]+>/g, "");
+  return [
+    f.name, f.seal, f.era, f.field, f.tagline, f.nationality,
+    (f.tags || []).join(" "),
+    strip(f.lede),
+    (f.facts || []).map((x) => x.k + " " + x.v).join(" "),
+    (f.timeline || []).map((t) => t.year + " " + t.what + " " + (t.note || "")).join(" "),
+    f.quote ? f.quote.text + " " + (f.quote.source || "") : "",
+    f.poem ? [f.poem.title, f.poem.author, (f.poem.lines || []).join(" ")].join(" ") : "",
+    (f.impact || []).join(" ") + " " + (f.legacy || []).join(" "),
+    (f.sources || []).map((s) => s.text + " " + (s.note || "")).join(" "),
+  ].join(" ").toLowerCase();
+}
+
+function matches(f) {
+  if (state.eras.length) {
+    const tags = eraTags(f);
+    if (!state.eras.some((e) => tags.includes(e))) return false;
+  }
+  const q = state.q.trim().toLowerCase();
+  if (!q) return true;
+  return searchBlob(f).includes(q);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   卷首镇场诗：换诗只改这里（seal 印章 / title 题名 / lines 诗行 / note 小序 / sign 落款）
+   ══════════════════════════════════════════════════════════════════════ */
+/* 卷首诵读：demucs htdemucs_ft 分离出的人声，-16 LUFS，25.6s */
+const PROLOGUE_AUDIO = {
+  src: "audio/prologue.mp3",
+  title: "《临江仙》诵读 · 25 秒 · 配乐版",
+  note: "",
+};
+
+const PROLOGUE = {
+  seal: "卷首",
+  title: "临江仙 · 滚滚长江东逝水",
+  author: "明 · 杨慎",
+  /* 一句一行；"" 表示上下阕之间的留白 */
+  lines: [
+    "滚滚长江东逝水，",
+    "浪花淘尽英雄。",
+    "是非成败转头空。",
+    "青山依旧在，",
+    "几度夕阳红。",
+    "",
+    "白发渔樵江渚上，",
+    "惯看秋月春风。",
+    "一壶浊酒喜相逢。",
+    "古今多少事，",
+    "都付笑谈中。",
+  ],
+  note: "《廿一史弹词》说秦汉开场词，清初毛宗岗父子移置《三国演义》卷首。",
+  sign: "——《廿一史弹词 · 说秦汉》",
+  audio: PROLOGUE_AUDIO,
+};
+
+function renderPrologue() {
+  const box = $("prologue");
+  if (!box) return;
+  const off = localStorage.getItem("hh-prologue") === "off";
+  box.innerHTML = `<section class="prologue${off ? " collapsed" : ""}" aria-label="卷首题辞">
+      <button class="pl-toggle" id="plToggle" aria-expanded="${!off}">${off ? "展开诗" : "收起"}</button>
+      <div class="pl-seal">${esc(PROLOGUE.seal)}</div>
+      <h2>${esc(PROLOGUE.title)}</h2>
+      ${PROLOGUE.author ? `<p class="pl-author">${esc(PROLOGUE.author)}</p>` : ""}
+      <p class="pl-body">${PROLOGUE.lines.map((l) => l
+        ? `<span>${esc(l)}</span>`
+        : '<span class="pl-gap"></span>').join("")}</p>
+      ${PROLOGUE.note ? `<p class="pl-note">${esc(PROLOGUE.note)}</p>` : ""}
+      <p class="pl-sign">${esc(PROLOGUE.sign)}</p>
+      ${PROLOGUE.audio ? `<div class="pl-audio">
+        <audio controls preload="none" src="${esc(PROLOGUE.audio.src)}" aria-label="卷首诵读"></audio>
+        <p class="at-note">${esc(PROLOGUE.audio.title)}${PROLOGUE.audio.note ? " · " + esc(PROLOGUE.audio.note) : ""}</p>
+      </div>` : ""}
+    </section>`;
+  $("plToggle").addEventListener("click", () => {
+    const sec = box.querySelector(".prologue");
+    const nowOff = !sec.classList.contains("collapsed");
+    sec.classList.toggle("collapsed", nowOff);
+    if (nowOff) {
+      const a = sec.querySelector("audio");
+      if (a && !a.paused) a.pause();
+    }
+    localStorage.setItem("hh-prologue", nowOff ? "off" : "on");
+    $("plToggle").textContent = nowOff ? "展开诗" : "收起";
+    $("plToggle").setAttribute("aria-expanded", String(!nowOff));
+  });
+}
+
+function renderChips() {
+  $("chips").innerHTML = eras().map((e) => {
+    if (e === "all") {
+      const on = state.eras.length === 0;
+      return `<button class="chip${on ? " active" : ""}" data-era="all" aria-pressed="${on}">全部</button>`;
+    }
+    const on = state.eras.includes(e);
+    return `<button class="chip${on ? " active" : ""}" data-era="${esc(e)}" aria-pressed="${on}">${esc(e)}</button>`;
+  }).join("");
+}
+
+function renderGrid() {
+  const list = order().filter(matches);
+  $("count").textContent = list.length;
+  $("grid").innerHTML = list.map((f) => `
+    <article class="card" data-id="${esc(f.id)}" role="link" tabindex="0"
+      aria-label="${esc(f.name)}，${esc(f.born)}–${esc(f.died)}，查看生平">
+      <div class="era">${esc(f.era) || DASH}</div>
+      <div class="nm">${esc(f.name) || DASH}<small>${esc(f.born)}${f.born && f.died ? " – " : ""}${esc(f.died)}</small></div>
+      <div class="tag">${esc(f.tagline) || '<span class="empty-inline" style="color:#b7b0a4">补一句概括</span>'}</div>
+      <div class="meta">${(f.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+      <div class="go">查看 →</div>
+    </article>`).join("") || `<div class="empty">没有匹配的人物，换个关键词试试。</div>`;
+}
+
+/* ── 势力范围示意图（纯 SVG 生成，无外部图片） ── */
+function mapSvg(m) {
+  if (!m) return "";
+  if (m.image) {
+    return `<div class="mapwrap"><img src="${esc(m.image)}" alt="势力范围地图"
+      style="display:block;width:100%;height:auto;border-radius:12px"></div>`;
+  }
+  if (!(m.regions || []).length) return "";
+
+  const palette = {
+    r1:  { f: "#7fa9c9", o: "#4a7591" },
+    r2:  { f: "#c98b7a", o: "#95604f" },
+    r3:  { f: "#a8a49b", o: "#77736a" },
+    r4:  { f: "#8fb59a", o: "#5d8268" },
+    r5:  { f: "#e2c3d2", o: "#b08a9e" },
+    r6:  { f: "#8fd3a6", o: "#5da476" },
+    r7:  { f: "#b8d98a", o: "#84a55c" },
+    r8:  { f: "#93c4c9", o: "#5f969b" },
+    r9:  { f: "#9fb6d8", o: "#6d87ab" },
+    r10: { f: "#c9b39a", o: "#9a8468" },
+    r11: { f: "#a9c9a0", o: "#7a9c70" },
+    r12: { f: "#9d97c9", o: "#6f699b" },
+    held:      { f: "#9fbcd6", o: "#5f7f9c" },
+    contested: { f: "#e8cf9a", o: "#b08a3e" },
+    lost:      { f: "#cdc6b9", o: "#a9a091" },
+  };
+
+  const regions = (m.regions || []).map((r) => {
+    const p = palette[r.state] || palette.held;
+    return `<g class="region">
+      <path d="${esc(r.d)}" fill="${p.f}" fill-opacity=".9" stroke="${p.o}"
+            stroke-width="1.6" stroke-linejoin="round"></path>
+      <title>${esc(r.name)}</title>
+    </g>`;
+  }).join("");
+
+  const labels = (m.regions || []).map((r) => {
+    let ax = 0, ay = 0;
+    if (r.label) { ax = r.label.x; ay = r.label.y; }
+    else {
+      const nums = (r.d.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+      const xs = nums.filter((_, i) => i % 2 === 0);
+      const ys = nums.filter((_, i) => i % 2 === 1);
+      ax = xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0;
+      ay = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 0;
+    }
+    return `<text x="${ax}" y="${ay}" font-size="13" text-anchor="middle"
+              fill="#3b4450" letter-spacing="1">${esc(r.name)}</text>`;
+  }).join("");
+
+  const rivers = (m.rivers || []).map((d) =>
+    `<path d="${esc(d)}" fill="none" stroke="#8db4cf" stroke-width="1.6" opacity=".8"></path>`
+  ).join("");
+
+  const cities = (m.cities || []).map((c) => `
+    <g>
+      <circle cx="${c.x}" cy="${c.y}" r="2.4" fill="#8c3f33"></circle>
+      <text x="${c.x + (c.dx == null ? 5 : c.dx)}" y="${c.y + (c.dy == null ? 4 : c.dy)}"
+            font-size="9.5" fill="#6d675e">${esc(c.name)}</text>
+    </g>`).join("");
+
+  const land = m.land
+    ? `<path d="${esc(m.land)}" fill="#f8f4ea" stroke="#c9c0ae" stroke-width="1.8" stroke-linejoin="round"></path>`
+    : "";
+
+  return `
+    <div class="mapwrap">
+      <svg viewBox="0 0 720 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="势力范围示意图">
+        <rect x="0" y="0" width="720" height="560" fill="#e4eef4"></rect>
+${land}
+        ${rivers}
+        ${regions}
+        ${labels}
+        ${cities}
+        <text x="708" y="550" font-size="10" text-anchor="end" fill="#9aa3ab">示意图 · 非精确疆界</text>
+      </svg>
+    </div>`;
+}
+
+function mapLegend(m) {
+  if (!m || !(m.regions || []).length) return "";
+  return `
+        <div class="maplegend">
+      <span><i style="background:#e2c3d2;border:1px solid #b08a9e"></i>东晋</span>
+      <span><i style="background:#a8a49b;border:1px solid #77736a"></i>后秦</span>
+      <span><i style="background:#7fa9c9;border:1px solid #4a7591"></i>北魏</span>
+      <span><i style="background:#8fb59a;border:1px solid #5d8268"></i>南燕</span>
+      <span style="opacity:.7">其余：夏 / 南凉 / 北凉 / 西凉 / 吐谷浑 / 淮蜀 / 仇池 / 高句丽</span>
+    </div>
+    ${m.note ? `<p class="mapnote">${esc(m.note)}</p>` : ""}`;
+}
+
+function renderDetail(f) {
+  const life = [];
+  if (f.born || f.died) life.push(`${f.born || "?"} – ${f.died || "?"}`);
+  if (f.era) life.push(f.era);
+  if (f.nationality) life.push(f.nationality);
+  if (f.field) life.push(f.field);
+
+  const list = (arr, fb) => (arr || []).map((s) => `<li>${esc(s)}</li>`).join("") ||
+    `<li style="color:#b7b0a4">${fb}</li>`;
+
+  $("detailBody").innerHTML = `
+    <header class="fig">
+      <div class="seal">${esc(f.seal) || "人物"}</div>
+      ${f.avatar ? `<div class="fig-avatar"><img src="${esc(f.avatar)}" alt="${esc(f.name)}" decoding="async" width="76" height="96"></div>` : ""}
+      <div style="flex:1">
+        <h2 class="nm">${esc(f.name) || DASH}</h2>
+        <p class="lifespan">${life.length ? life.map((s) => `<b>${esc(s)}</b>`).join(" · ") : '<span style="color:#b7b0a4">生卒 · 时代 · 地域 · 领域</span>'}</p>
+        ${f.tagline ? `<p class="tagline">${esc(f.tagline)}</p>` : ""}
+      </div>
+    </header>
+
+    ${(f.audio && f.audio.pos !== "poem") ? `
+    <div class="audio-top">
+      <div class="at-head">听 · 音频</div>
+      <audio controls preload="none" src="${esc(f.audio.src)}"></audio>
+      <div class="at-note">${esc(f.audio.title || "")}${f.audio.note ? ` · ${esc(f.audio.note)}` : ""}</div>
+    </div>` : ""}
+
+    <div class="facts">${(f.facts || []).map((x) =>
+      `<div class="fact"><div class="k">${esc(x.k)}</div><div class="v">${esc(x.v) || DASH}</div></div>`
+    ).join("")}</div>
+
+    <section>
+      <h3>人物简介 <small>Who they were</small></h3>
+      <p class="lede">${f.lede ? rich(f.lede) : '<span style="color:#b7b0a4">这里写 80–150 字简介。</span>'}</p>
+    </section>
+
+    <section>
+      <h3>生平时间线 <small>Timeline</small></h3>
+      <div class="timeline-split">
+        <div class="tl-col">
+        <ul class="timeline">${(f.timeline || []).map((x) => `
+          <li><span class="year">${esc(x.year) || DASH}</span>
+            <div class="what">${esc(x.what) || DASH}</div>
+            ${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}
+          </li>`).join("") || `<li><span class="year">${DASH}</span><div class="what" style="color:#b7b0a4">按年份填写事件</div></li>`}</ul>
+        </div>
+        ${f.sideMap && f.sideMap.src ? `
+        <aside class="tl-side" style="background-image:url('${esc(f.sideMap.src)}')">
+          <figcaption>${esc(f.sideMap.caption || "")}${f.sideMap.credit ? ` <span>· ${esc(f.sideMap.credit)}</span>` : ""}</figcaption>
+        </aside>` : ""}
+      </div>
+    </section>
+
+    ${(!f.poem || (f.poem.lines || []).length) ? `
+    <section>
+      <h3>代表言论 <small>In their words</small></h3>
+      <blockquote>${(f.quote && f.quote.text) ? esc(f.quote.text) : '<span style="color:#b7b0a4">放一句有出处的原话。</span>'}
+        ${(f.quote && f.quote.source) ? `<footer>${esc(f.quote.source)}</footer>` : ""}</blockquote>
+    </section>` : ""}
+
+    <section>
+      <h3>影响与评价 <small>Impact &amp; legacy</small></h3>
+      <div class="cols">
+        <div class="box"><h4>历史影响</h4><ul>${list(f.impact, "填写历史影响")}</ul></div>
+        <div class="box"><h4>后世评价</h4><ul>${list(f.legacy, "填写后世评价")}</ul></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>诗作 <small>Verse</small></h3>
+      ${f.poem ? `
+      <div class="poem">
+        ${(f.poem.lines && f.poem.lines.length) ? `
+          <p class="ptitle">${esc(f.poem.title || "")}</p>
+          <p class="pauthor">${esc(f.poem.author || "")}</p>
+          ${f.poem.lines.map((l) => `<p class="pline">${esc(l)}</p>`).join("")}
+          ${f.poem.note ? `<p class="pnote">${esc(f.poem.note)}</p>` : ""}
+        ` : `
+          <p class="pauthor" style="margin-bottom:10px">${(f.quote && f.quote.text) ? "传世名言 · 无诗作传世" : "无诗作传世"}</p>
+          ${f.quote && f.quote.text ? `<p class="pline">${esc(f.quote.text)}</p>` : ""}
+          ${f.quote && f.quote.source ? `<p class="pnote">${esc(f.quote.source)}</p>` : ""}
+          ${f.poem.note ? `<p class="pnote" style="margin-top:8px">${esc(f.poem.note)}</p>` : ""}
+        `}
+        ${(f.audio && f.audio.pos === "poem") ? `
+        <div class="poem-audio">
+          <audio controls preload="none" src="${esc(f.audio.src)}" style="width:100%"></audio>
+          <p class="pnote" style="margin-top:8px">${esc(f.audio.title || "")}${f.audio.note ? ` · ${esc(f.audio.note)}` : ""}</p>
+        </div>` : ""}
+              </div>` : ""}
+    </section>
+    ${f.mapSeries ? `
+    <section>
+      <h3>延伸 · 疆域演变 <small>Territory · ${esc(f.mapSeries.frames[0].year)}–${esc(f.mapSeries.frames[f.mapSeries.frames.length - 1].year)}</small></h3>
+      ${f.mapSeries.subtitle ? `<p class="hint">${esc(f.mapSeries.subtitle)}</p>` : ""}
+      <div class="series" data-series>
+        <div class="series-tabs">
+          ${f.mapSeries.frames.map((fr, i) => `<button class="chip${i === 0 ? " active" : ""}" data-year="${esc(fr.year)}">${esc(fr.year)} 年</button>`).join("")}
+        </div>
+        <figure class="series-figure">
+          <img id="seriesImg" src="${esc(f.mapSeries.frames[0].src)}" alt="疆域图" loading="lazy" decoding="async">
+          <figcaption id="seriesNote">${esc(f.mapSeries.frames[0].note)}</figcaption>
+        </figure>
+        <p class="series-credit">${esc(f.mapSeries.credit || "")}
+          <a href="${esc(f.mapSeries.url)}" target="_blank" rel="noopener">打开完整时间轴 ↗</a></p>
+      </div>
+    </section>` : ""}
+
+    <section>
+      <h3>参考资料 <small>Sources</small></h3>
+      <ol class="sources">${(f.sources || []).map((s) =>
+        `<li>${esc(s.text)}${s.note ? ` <span>— ${esc(s.note)}</span>` : ""}</li>`).join("") ||
+        '<li style="color:#b7b0a4">列出参考的书籍、档案或链接</li>'}</ol>
+    </section>`;
+}
+
+/* ── 路由：#/id ── */
+/* [R2] 进详情记下列表滚动位置，返回时还原；直接深链接进入不还原 */
+let gridScroll = 0;
+let lastDetailId = null;
+
+function route() {
+  const hash = location.hash.replace(/^#\/?/, "");
+  const f = FIGURES.find((x) => x.id === hash);
+  if (f) {
+    if (!lastDetailId) gridScroll = window.scrollY;
+    const isSwitch = lastDetailId && lastDetailId !== f.id;
+    lastDetailId = f.id;
+    renderDetail(f);
+    $("home").style.display = "none";
+    $("detail").classList.add("show");
+    const pa = document.querySelector("#prologue audio");
+    if (pa && !pa.paused) pa.pause();
+    if (!isSwitch) window.scrollTo(0, 0);
+  } else {
+    const fromDetail = lastDetailId !== null;
+    lastDetailId = null;
+    $("home").style.display = "";
+    $("detail").classList.remove("show");
+    if (fromDetail && gridScroll > 0) {
+      const y = gridScroll;
+      gridScroll = 0;
+      requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" in document.documentElement.style ? "instant" : "auto" }));
+    }
+  }
+}
+
+/* ── 事件 ── */
+$("q").addEventListener("input", (e) => { state.q = e.target.value; renderGrid(); });
+$("sortchips").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-sort]");
+  if (!b) return;
+  state.sort = b.dataset.sort;
+  $("sortchips").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === b));
+  renderChips(); renderGrid();
+});
+
+$("chips").addEventListener("click", (e) => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  const era = b.dataset.era;
+  if (era === "all") state.eras = [];
+  else if (state.eras.includes(era)) state.eras = state.eras.filter((x) => x !== era);
+  else state.eras = [...state.eras, era];
+  renderChips(); renderGrid();
+});
+$("grid").addEventListener("click", (e) => {
+  const c = e.target.closest(".card");
+  if (c) location.hash = "#/" + c.dataset.id;
+});
+$("grid").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const c = e.target.closest(".card");
+  if (!c) return;
+  e.preventDefault();
+  location.hash = "#/" + c.dataset.id;
+});
+$("detailBody").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-atlas-toggle]");
+  if (!b) return;
+  const box = b.closest(".atlas");
+  const old = box.querySelector("iframe");
+  if (old) { old.remove(); b.textContent = "内嵌预览"; return; }
+  const f = document.createElement("iframe");
+  f.src = b.dataset.atlasToggle;
+  f.loading = "lazy";
+  f.referrerPolicy = "no-referrer";
+  box.appendChild(f);
+  b.textContent = "收起预览";
+});
+
+$("detailBody").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-year]");
+  if (!b) return;
+  const box = b.closest("[data-series]");
+  if (!box) return;
+  const id = location.hash.replace(/^#\/?/, "");
+  const fig = FIGURES.find((x) => x.id === id);
+  const fr = fig && fig.mapSeries && fig.mapSeries.frames.find((x) => x.year === b.dataset.year);
+  if (!fr) return;
+  box.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === b));
+  const img = box.querySelector("#seriesImg");
+  const note = box.querySelector("#seriesNote");
+  if (img) img.src = fr.src;
+  if (note) note.textContent = fr.note;
+});
+
+$("back").addEventListener("click", () => { location.hash = ""; });
+window.addEventListener("hashchange", route);
+
+renderPrologue();
+renderChips();
+renderGrid();
+route();
+</script>
+</body>
+</html>
